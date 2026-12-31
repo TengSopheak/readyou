@@ -1,6 +1,6 @@
 # UI Context
 
-Follow the [frontend design workflow](../AGENTS.md#dependencies-and-design), starting with both `emil-design-eng` and `apple-design`.
+Follow the [frontend design workflow](../AGENTS.md#dependencies-and-design), starting with both `emil-design-eng` and `apple-design`. Use the [design quality checklist](../AGENTS.md#design-quality-and-anti-ai-slop) during implementation and review.
 
 The home page displays only `Read You - RAG Project`. Tailwind grid utilities center the text horizontally and vertically across the dynamic viewport. There are no interactive controls.
 

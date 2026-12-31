@@ -46,6 +46,23 @@ For frontend design work, including components, layout, styling, interactions an
 
 If either primary skill is unavailable, identify the missing skill and ask how to proceed before design work. Preserve established identity, accessibility requirements and framework conventions unless the user requests changes. Non-design tasks need no design skill.
 
+### Design quality and anti-AI slop
+
+Avoid AI-generated design slop at all costs. Every interface must feel intentional, refined, cohesive, and professionally designed.
+
+- Avoid generic AI-generated layouts, repetitive card grids, excessive rounded corners, unnecessary badges, decorative gradients, glowing effects, and excessive glassmorphism.
+- Avoid unnecessary icons, emojis, filler text, redundant headings, and decorative elements without a clear purpose.
+- Do not rely on generic component library defaults without adapting them to the project's visual identity.
+- Establish a clear visual hierarchy through typography, spacing, alignment, contrast, and layout.
+- Use meaningful colors, purposeful imagery, consistent components, and subtle animations where appropriate.
+- Prioritize usability, accessibility, responsiveness, and visual clarity over decoration.
+- Make design decisions based on the product's purpose, audience, and brand rather than generic design trends.
+- Follow the principles established by `emil-design-eng`, `apple-design`, and applicable supporting design skills.
+- Review the interface at relevant screen sizes before considering the implementation complete.
+- Identify and refine anything that feels generic, cluttered, artificial, inconsistent, or visually unnecessary.
+
+The final interface should feel like a thoughtfully crafted product designed by an experienced human designer, not a generic AI-generated template.
+
 ## Maintain documentation in the same task
 
 - Update affected files among the six linked context documents following their own instructions. Update applicable AGENTS.md files for command, convention, boundary or workflow changes.
