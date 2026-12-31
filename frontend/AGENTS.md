@@ -39,6 +39,8 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## ReadYou frontend
 
+Apply the [Design quality and anti-AI slop checklist](../AGENTS.md#design-quality-and-anti-ai-slop) to all frontend and design-related tasks.
+
 Follow the [root rules](../AGENTS.md). Start interface work with both `emil-design-eng` and `apple-design`, then use other Emil Kowalski skills installed in this project as needed. Check [UI context](../context/ui-context.md) and [system boundaries](../context/architecture.md).
 
 - The Next.js App Router serves the starter at `app/page.tsx`. Keep document metadata, fonts and the page shell in `app/layout.tsx`, shared theme values in `app/globals.css` and static assets in `public/`.
