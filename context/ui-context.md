@@ -2,58 +2,40 @@
 
 ## Theme
 
-[Describe the overall visual language — e.g. Dark only.
-No light mode. The design language is a dark technical
-workspace — near-black backgrounds, layered surfaces,
-and vivid accent colors for interactive elements.]
+The current interface is the Create Next App starter. No ReadYou design system, upload form or conversation view is implemented. Follow the [Apple-Design requirement](../AGENTS.md) before interface work.
 
 ## Colors
 
-[Define your color tokens as CSS custom properties.
-All components must use these tokens — no hardcoded
-hex values.]
+`frontend/app/globals.css` switches with `prefers-color-scheme`. Tailwind maps the variables through `@theme inline`. The page also uses zinc, black and white utilities directly.
 
-| Role            | CSS Variable       | Value    |
-| --------------- | ------------------ | -------- |
-| Page background | `--bg-base`        | `#[hex]` |
-| Surface         | `--bg-surface`     | `#[hex]` |
-| Primary text    | `--text-primary`   | `#[hex]` |
-| Muted text      | `--text-muted`     | `#[hex]` |
-| Primary accent  | `--accent-primary` | `#[hex]` |
-| Border          | `--border-default` | `#[hex]` |
-| Error           | `--state-error`    | `#[hex]` |
-| Success         | `--state-success`  | `#[hex]` |
+| Role | CSS variable | Light | Dark |
+| --- | --- | --- | --- |
+| Background | `--background` | `#ffffff` | `#0a0a0a` |
+| Foreground | `--foreground` | `#171717` | `#ededed` |
+
+No dedicated surface, muted, accent, border, error or success tokens defined.
 
 ## Typography
 
-| Role      | Font              | Variable      |
-| --------- | ----------------- | ------------- |
-| UI text   | [e.g. Geist Sans] | `--font-sans` |
-| Code/mono | [e.g. Geist Mono] | `--font-mono` |
+| Role | Font | Mapping |
+| --- | --- | --- |
+| Starter page | Geist | `--font-geist-sans` to `--font-sans` |
+| Monospace | Geist Mono | `--font-geist-mono` to `--font-mono` |
+
+`layout.tsx` loads both via `next/font/google`. Body CSS uses Arial, Helvetica, sans-serif. The page applies `font-sans`.
 
 ## Border Radius
 
-| Context           | Class            |
-| ----------------- | ---------------- |
-| Inline / small UI | `rounded-[size]` |
-| Cards / panels    | `rounded-[size]` |
-| Modals / overlays | `rounded-[size]` |
+Inline code uses `rounded` and action links use `rounded-full`. Panel and modal radii are undefined.
 
 ## Component Library
 
-[e.g. shadcn/ui on top of Tailwind. Components live
-in components/ui/. Use the CLI to add new components
-rather than writing from scratch.]
+React, Next Image and Tailwind utilities. No separate UI kit or shared component directory found.
 
 ## Layout Patterns
 
-- [Pattern — e.g. Editor: full-viewport split with
-  left sidebar, center canvas, right sidebar]
-- [Pattern — e.g. Sidebars: fixed width with border separator]
-- [Pattern — e.g. Modals: centered overlay with backdrop blur]
-- [Pattern — e.g. Navbar: top bar with bottom border]
+The root layout uses a full-height flex column. The centered main column uses `max-w-3xl`. Content shifts toward left alignment at `sm` and action links switch from vertical to horizontal at `md`. Preserve accessible names, keyboard navigation and responsive readability.
 
 ## Icons
 
-[e.g. Lucide React. Stroke-based icons only. Sizes:
-h-4 w-4 for inline, h-5 w-5 for buttons.]
+The page uses Next and Vercel SVG assets from `frontend/public/`. No icon package or product icon scale is established.

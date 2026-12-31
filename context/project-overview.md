@@ -1,50 +1,46 @@
-# [Project Name]
+# ReadYou
 
 ## Overview
 
-[One paragraph describing what this application does,
-who it's for, and what problem it solves.]
+ReadYou aims to let people upload PDF and DOCX documents and ask questions conversationally. The working backend accepts local files or folders and answers one question at a time. The browser experience remains a starter page.
 
 ## Goals
 
-1. [Goal one — specific and measurable]
-2. [Goal two]
-3. [Goal three]
+1. Ground every factual answer in the supplied documents and abstain without support.
+2. Build a reliable, efficient, secure and maintainable application that can scale.
+3. Give equal weight to learning AI engineering. Explain why a retrieval or generation change helps and measure its effects.
 
 ## Core User Flow
 
-1. [Step one — e.g. User signs in]
-2. [Step two]
-3. [Step three]
-4. [Continue until the core flow is complete]
+1. Supply a document or collection (currently by path).
+2. Extract text and build a searchable passage index.
+3. Ask a question and retrieve relevant passages.
+4. Review the answer and evidence or receive an insufficient-information response.
 
 ## Features
 
-### [Feature Category One]
+### Document Q&A
 
-- [Feature description]
-- [Feature description]
+PDF page extraction, Word text extraction, overlapping chunks, dense similarity search and answers with ranked evidence.
 
-### [Feature Category Two]
+### Evaluation
 
-- [Feature description]
-- [Feature description]
+JSONL reference cases support retrieval-only and full DeepEval runs with versioned answer reports.
 
 ## Scope
 
 ### In Scope
 
-- [What you are building]
-- [What you are building]
+Basic RAG and evaluation today. Upload and conversational interaction are product goals. Hybrid retrieval is a possible future experiment.
 
 ### Out of Scope
 
-- [What you are explicitly not building]
-- [What you are explicitly not building]
+Answering from general knowledge, outside sources or unsupported guesses. No commitment to a particular future retrieval architecture.
 
 ## Success Criteria
 
-1. [Specific, verifiable condition — e.g. A signed-in
-   user can create and open a project]
-2. [Condition two]
-3. [Condition three]
+Acceptance targets, not verified guarantees.
+
+1. Text-bearing PDF and DOCX inputs yield traceable passages.
+2. Supported answers can be checked against returned evidence. Unsupported questions elicit abstention even with superficially similar hits.
+3. A fixed document set and dataset allow retrieval quality and answer quality to be assessed separately.

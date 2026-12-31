@@ -2,41 +2,34 @@
 
 ## Stack
 
-| Layer     | Technology                  | Role   |
-| --------- | --------------------------- | ------ |
-| Framework | [e.g. Next.js + TypeScript] | [Role] |
-| UI        | [e.g. Tailwind + shadcn/ui] | [Role] |
-| Auth      | [e.g. Clerk]                | [Role] |
-| Database  | [e.g. Prisma + PostgreSQL]  | [Role] |
-| [Layer]   | [Technology]                | [Role] |
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Interface | Next.js 16, React 19, TypeScript, Tailwind 4 | Starter page |
+| Backend | Python, Pydantic, python-dotenv | Local commands, validated models and environment |
+| Extraction | PyMuPDF, Kreuzberg | PDF pages and Word text |
+| Retrieval and answers | LangChain, OpenAI | In-memory vector search and chat |
+| Evaluation | DeepEval | Reference-based and context-based metrics |
 
 ## System Boundaries
 
-- `[folder]` — [What this folder owns and is responsible for]
-- `[folder]` — [What this folder owns and is responsible for]
-- `[folder]` — [What this folder owns and is responsible for]
-- `[folder]` — [What this folder owns and is responsible for]
+- `frontend/app/` renders the browser shell without a backend connection.
+- `backend/app/main.py` composes providers and runs commands.
+- `backend/app/ingestion.py` produces chunks. `backend/app/rag.py` indexes, retrieves and answers.
+- `backend/app/evaluation.py` consumes the pipeline and writes reports.
 
 ## Storage Model
 
-- **[Storage type e.g. Database]**: [What lives here —
-  e.g. metadata, ownership, relationships]
-- **[Storage type e.g. Blob/File Storage]**: [What lives
-  here — e.g. generated files, media, large artifacts]
+Local documents and JSONL cases are inputs. The index lives only in a pipeline instance. Evaluation writes versioned JSON beside its dataset. No database, schema migrations, upload storage or conversation store found.
 
 ## Auth and Access Model
 
-- [How authentication works — e.g. Every user signs in
-  via Clerk]
-- [How ownership works — e.g. Every project has a single
-  owner]
-- [How access control works — e.g. Only the owner or a
-  collaborator can mutate project resources]
+Local filesystem access determines which inputs can be read. Provider credentials enable model calls. No user identity, ownership checks or tenant isolation exist. Do not expose local path selection as a public upload mechanism.
 
 ## Invariants
 
-1. [Rule the codebase must never violate — e.g. Request
-   handlers do not run long-lived background work]
-2. [Invariant two]
-3. [Invariant three]
-4. [Invariant four]
+1. Only supplied evidence may support answers. Abstention on irrelevant hits is a prompt requirement, not independently enforced.
+2. Keep document text separate from system instructions.
+3. Preserve unique chunk IDs, source paths and PDF page provenance through retrieval.
+4. Keep evaluation references out of answer generation and preserve previous reports.
+
+Update when these boundaries or guarantees change. See [runtime details](../docs/architecture.md).

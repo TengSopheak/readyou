@@ -2,61 +2,32 @@
 
 ## Approach
 
-[Describe the overall development approach — e.g. Build
-this project incrementally using a spec-driven workflow.
-Context files define what to build, how to build it, and
-the current state of progress. Always implement against
-these specs — do not infer or invent behavior from scratch.]
+Read [root rules](../AGENTS.md), scoped instructions and relevant context first. Trace the current behavior in source. Define a small observable outcome and its failure cases. Explain how the change works and how to check it.
 
 ## Scoping Rules
 
-- Work on one feature unit at a time
-- Prefer small, verifiable increments over large
-  speculative changes
-- Do not combine unrelated system boundaries in a
-  single implementation step
+- Work on one feature unit at a time in small, verifiable increments.
+- Keep unrelated system boundaries separate. Preserve document-only grounding throughout.
 
 ## When to Split Work
 
-Split an implementation step if it combines:
-
-- [Concern one — e.g. UI changes and background task changes]
-- [Concern two — e.g. Multiple unrelated API routes]
-- [Concern three — e.g. Behavior not clearly defined in
-  the context files]
-
-If a change cannot be verified end to end quickly,
-the scope is too broad — split it.
+Separate UI work from unrelated retrieval changes, ingestion tuning from judge changes and defined behavior from unresolved product decisions. Split units that cannot be checked end to end quickly. For RAG experiments, keep inputs and other settings fixed so results are interpretable.
 
 ## Handling Missing Requirements
 
-- Do not invent product behavior not defined in the
-  context files
-- If a requirement is ambiguous, resolve it in the
-  relevant context file before implementing
-- If a requirement is missing, add it as an open question
-  in `progress-tracker.md` before continuing
+Do not invent product behavior. Record missing requirements in [progress](progress-tracker.md) before continuing. Resolve ambiguities with the user and update relevant context before implementing dependent behavior.
 
 ## Protected Files
 
-Do not modify the following unless explicitly instructed:
-
-- [e.g. components/ui/* — generated UI library components]
-- [e.g. Any third-party library internals]
+Unless explicitly instructed, leave dependency internals (`frontend/node_modules/`, `backend/.venv/`), generated Next output and existing evaluation datasets and reports untouched. Keep credentials private.
 
 ## Keeping Docs in Sync
 
-Update the relevant context file whenever implementation
-changes:
-
-- System architecture or boundaries
-- Storage model decisions
-- Code conventions or standards
-- Feature scope
+Maintain relevant context for architecture, boundaries, storage, standards and feature scope in the same task. Follow root maintenance rules for maps, instructions and worklog.
 
 ## Before Moving to the Next Unit
 
-1. The current unit works end to end within its defined scope
-2. No invariant defined in `architecture.md` was violated
-3. `progress-tracker.md` reflects the completed work
-4. `npm run build` passes
+1. Verify the unit end to end within scope, including failure cases.
+2. Check [invariants](architecture.md) and review the diff.
+3. Update `progress-tracker.md` for meaningful implementation changes.
+4. For frontend implementation, run `npm run build` from `frontend/` and confirm success. Report any blocked checks.
