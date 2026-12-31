@@ -1,37 +1,39 @@
 # Progress Tracker
 
-Update this file after every meaningful implementation
-change.
+Update after every meaningful implementation change.
 
 ## Current Phase
 
-- [e.g. Not started / In progress / Complete]
+Basic RAG with evaluation implemented locally. Browser integration remains open.
 
 ## Current Goal
 
-- [What you are building right now]
+Make document-only answering reliable and understandable while progressing toward upload and chat.
 
 ## Completed
 
-- None yet.
+- Local PDF and Word extraction, overlapping chunks and in-memory dense retrieval.
+- Single-question generation with evidence, retrieval-only and full evaluation, versioned answers.
+- Next.js starter project.
 
 ## In Progress
 
-- None yet.
+No active feature assignment established by this documentation pass.
 
 ## Next Up
 
-- [First unit to build]
+Suggested first check, pending prioritization, is to test abstention with irrelevant but high-ranking passages. Hybrid retrieval remains optional.
 
 ## Open Questions
 
-- [Any unresolved product or technical decisions]
+- Which backend dependency manifest and repeatable test workflow should be adopted?
+- How should uploads, user isolation, retention and conversation history work?
+- Which evaluation thresholds and unsupported-question cases should gate changes?
 
 ## Architecture Decisions
 
-- [Decisions made that affect the system design or
-  data model — include why the decision was made]
+The pipeline reuses a single in-memory index across evaluation cases, avoiding re-indexing within a run. Retrieval-only mode isolates passage scoring from answer generation. Exclusive report creation preserves earlier comparisons.
 
 ## Session Notes
 
-- [Context needed to resume work in the next session]
+See [worklog](../docs/worklog.md) for verification scope. The frontend has its own Git repository. Root and backend files are outside it.
