@@ -6,7 +6,7 @@ Paths start at the workspace root. Read [project instructions](../AGENTS.md) and
 
 | Task | Start here | Check alongside |
 | --- | --- | --- |
-| Trace command settings, model choice or JSON output | `backend/app/main.py` | `RunSettings`, root `.env.example`, [provider boundaries](architecture.md) |
+| Trace command settings, model choice or JSON output | `backend/app/main.py` | `RunSettings`, root `.env.example`, [provider boundaries](../context/architecture.md) |
 | Change formats, passage size or overlap | `backend/app/ingestion.py` | `load_chunks`, `Chunk` provenance and CLI defaults |
 | Investigate poor retrieval | `backend/app/rag.py` | `RAGPipeline.retrieve`, embedding setup in `main.py`, retrieval-only scores |
 | Investigate unsupported answers | `backend/app/rag.py` | `SYSTEM_PROMPT`, `NO_ANSWER`, `answer`, faithfulness in `evaluation.py` |
@@ -16,7 +16,7 @@ Paths start at the workspace root. Read [project instructions](../AGENTS.md) and
 
 ## Interfaces and tooling
 
-The sole browser route found is `/`. No shared component library, API routes, authentication handlers, database schemas or migrations were found. Python modules share Pydantic models directly. [Runtime architecture](architecture.md) traces their contracts.
+The sole browser route found is `/`. No shared component library, API routes, authentication handlers, database schemas or migrations were found. Python modules share Pydantic models directly. [Runtime architecture](../context/architecture.md) traces their contracts.
 
 - `backend/test_files/` holds DOCX inputs, JSONL cases and an existing result. These support manual checks and model evaluation. No automated test suite or backend dependency manifest was found.
 - `frontend/package.json` and `frontend/package-lock.json` define npm dependencies and scripts. `frontend/tsconfig.json` and `frontend/eslint.config.mjs` configure TypeScript and ESLint. `frontend/README.md` covers starter development.

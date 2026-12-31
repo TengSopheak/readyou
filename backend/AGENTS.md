@@ -1,6 +1,6 @@
 # Python backend
 
-Follow [root instructions](../AGENTS.md) and [pipeline contracts](../docs/architecture.md). Run from the workspace root. With `backend/.venv` active, use `python -m backend.app.main --help` or `python -m backend.app.main chunks backend/test_files`. See root for verified PowerShell equivalents.
+Follow [root instructions](../AGENTS.md) and [pipeline contracts](../context/architecture.md). Run from the workspace root. With `backend/.venv` active, use `python -m backend.app.main --help` or `python -m backend.app.main chunks backend/test_files`. See root for verified PowerShell equivalents.
 
 - `app/main.py` owns dotenv, provider wiring and console output. Keep new behavior callable independently of the legacy argument parser. Preserve JSON stdout, diagnostics on stderr and error exit codes.
 - `app/ingestion.py` owns extraction and word windows. Test invalid overlap, page boundaries, empty input and duplicate filenames across folders. Keep relative source paths and unique chunk IDs.

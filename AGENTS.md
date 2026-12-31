@@ -10,7 +10,7 @@ Read applicable nested instructions ([backend](backend/AGENTS.md), [frontend](fr
 
 - Read [overview](context/project-overview.md) for scope and [progress](context/progress-tracker.md) for open decisions.
 - Use [workflow](context/ai-workflow-rules.md) to scope work and [standards](context/code-standards.md) for implementation.
-- Check [architecture context](context/architecture.md) for invariants and [architecture](docs/architecture.md) for data flow.
+- Read [architecture](context/architecture.md) for system boundaries, data flow and invariants.
 - Consult [UI context](context/ui-context.md) for visual conventions, [project map](docs/project-map.md) to locate code and only recent or relevant [worklog](docs/worklog.md) entries for history.
 
 ## Commands
@@ -46,5 +46,5 @@ For any interface work including visual design, components, layout, styling, int
 ## Maintain documentation in the same task
 
 - Update affected files among the six linked context documents following their own instructions. Update applicable AGENTS.md files for command, convention, boundary or workflow changes.
-- Update `docs/project-map.md` for important additions, deletions, renames or reorganizations of files, directories, modules and features. Maintain `docs/architecture.md` for architecture, flows, storage design, APIs, integrations and major decisions. Create it from evidence if missing.
+- Update `docs/project-map.md` for important additions, deletions, renames or reorganizations of files, directories, modules and features. Maintain `context/architecture.md` for architecture, flows, storage design, APIs, integrations and major decisions. Create it from evidence if missing.
 - Append a short dated `docs/worklog.md` entry for meaningful features, fixes, refactors, dependencies, configuration, database or architecture changes. Include verification and remaining gaps. Skip routine exploration, temporary debugging, formatting alone and discarded approaches.
