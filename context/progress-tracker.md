@@ -14,7 +14,7 @@ Make document-only answering reliable and understandable while progressing towar
 
 - Local PDF and Word extraction, overlapping chunks and in-memory dense retrieval.
 - Single-question generation with evidence, retrieval-only and full evaluation, versioned answers.
-- Next.js starter project.
+- Next.js home page with a centered ReadYou placeholder.
 
 ## In Progress
 

@@ -14,7 +14,7 @@ Follow [frontend instructions](../frontend/AGENTS.md) and the installed Next gui
 
 ## Styling
 
-Use Tailwind utilities and the existing CSS theme mappings. Consult [UI context](ui-context.md) before changing typography, color or responsive behavior.
+Use Tailwind utilities. Consult [UI context](ui-context.md) before changing typography, color or responsive behavior.
 
 ## API Routes
 

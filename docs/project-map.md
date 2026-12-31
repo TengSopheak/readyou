@@ -11,7 +11,7 @@ Paths start at the workspace root. Read [project instructions](../AGENTS.md) and
 | Investigate poor retrieval | `backend/app/rag.py` | `RAGPipeline.retrieve`, embedding setup in `main.py`, retrieval-only scores |
 | Investigate unsupported answers | `backend/app/rag.py` | `SYSTEM_PROMPT`, `NO_ANSWER`, `answer`, faithfulness in `evaluation.py` |
 | Change metrics or report formats | `backend/app/evaluation.py` | `backend/test_files/questions.jsonl` and `backend/test_files/questions_two_documents.jsonl`, report consumers in `main.py` |
-| Change the starter route or metadata | `frontend/app/page.tsx` and `frontend/app/layout.tsx` | [UI context](../context/ui-context.md), `frontend/public/` |
+| Change the home page or metadata | `frontend/app/page.tsx` and `frontend/app/layout.tsx` | [UI context](../context/ui-context.md), `frontend/app/favicon.ico` |
 | Change theme or CSS processing | `frontend/app/globals.css` | `frontend/next.config.ts` and layout font variables |
 
 ## Interfaces and tooling

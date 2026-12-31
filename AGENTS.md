@@ -28,6 +28,7 @@ Unrun in this documentation pass. In `frontend/` with Node and npm, `npm ci` ins
 
 ## Implementation rules
 
+- Use four spaces per indentation level and a tab width of four columns for all generated code. Indent with spaces unless the file format requires literal tabs.
 - Deliver the smallest complete, production-ready solution on the first pass. Prefer straightforward established techniques that remain easy to learn, debug and extend. Preserve correctness, security, reliability, performance and scalability. Avoid premature optimization.
 - Reuse existing utilities, services, components and conventions. Keep functions focused, names clear and control flow readable. Remove dead code, unused imports and commented-out implementations. Avoid unrelated refactors, speculative abstractions and needless dependencies. Name domain constants or configure them. Comment only non-obvious intent or constraints.
 - In Python do not use command-line argument parsing, `argparse`, `ArgumentParser`, `sys.argv`, `dataclasses` or tuples. Existing CLI code is historical behavior, not a precedent.
@@ -41,7 +42,9 @@ Use stable, actively maintained, documented production libraries. Before introdu
 
 Install only necessary dependencies locally with the existing package manager. Declare them in the owning package and update its manifest and lockfile. Keep isolated environments inside the project. Never use global flags, sudo or system installs. If local installation is impossible, explain and ask before changing approach.
 
-For any interface work including visual design, components, layout, styling, interactions and responsive behavior, read and apply **Apple-Design** as the sole design skill. If unavailable, say so and ask how to proceed before design work. Preserve established identity, accessibility requirements and framework conventions unless the user requests changes. Non-design tasks need no design skill.
+For frontend design work, including components, layout, styling, interactions and responsive behavior, start by reading and applying both [emil-design-eng](.agents/skills/emil-design-eng/SKILL.md) and [apple-design](.agents/skills/apple-design/SKILL.md) as the primary skills. Then use other Emil Kowalski skills installed in this project as needed. Check [skills-lock.json](skills-lock.json) for skills from `emilkowalski/skills`.
+
+If either primary skill is unavailable, identify the missing skill and ask how to proceed before design work. Preserve established identity, accessibility requirements and framework conventions unless the user requests changes. Non-design tasks need no design skill.
 
 ## Maintain documentation in the same task
 

@@ -39,7 +39,7 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## ReadYou frontend
 
-Follow the [root rules](../AGENTS.md), including Apple-Design for interface changes. Check [UI context](../context/ui-context.md) and [system boundaries](../context/architecture.md).
+Follow the [root rules](../AGENTS.md). Start interface work with both `emil-design-eng` and `apple-design`, then use other Emil Kowalski skills installed in this project as needed. Check [UI context](../context/ui-context.md) and [system boundaries](../context/architecture.md).
 
 - The Next.js App Router serves the starter at `app/page.tsx`. Keep document metadata, fonts and the page shell in `app/layout.tsx`, shared theme values in `app/globals.css` and static assets in `public/`.
 - Use strict TypeScript and the configured Tailwind 4 Turbopack loader. No upload, chat, auth or API client exists yet. Keep Python filesystem paths and model credentials out of the browser.
