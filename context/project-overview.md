@@ -2,7 +2,7 @@
 
 ## Overview
 
-ReadYou aims to let people upload PDF and DOCX documents and ask questions conversationally. The working backend accepts local files or folders and answers one question at a time. The browser experience remains a starter page.
+ReadYou aims to let people upload PDF and DOCX documents and ask questions conversationally. The working backend accepts local files or folders and answers one question at a time. The Cove frontend demonstrates document Q&A with prepared samples and no backend connection.
 
 ## Goals
 

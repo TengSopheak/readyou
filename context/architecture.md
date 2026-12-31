@@ -1,12 +1,12 @@
 # ReadYou architecture
 
-ReadYou currently runs as a local Python CLI. The Next.js starter has no HTTP connection to the pipeline. Browser uploads and conversational history are product goals.
+ReadYou currently runs as a local Python CLI. The Next.js Cove demo has no HTTP connection to the pipeline. Browser uploads and conversational history are product goals.
 
 ## Stack
 
 | Layer | Technology | Role |
 | --- | --- | --- |
-| Interface | Next.js 16, React 19, TypeScript, Tailwind 4 | Starter page |
+| Interface | Next.js 16, React 19, TypeScript, Tailwind 4 | Local sample Q&A |
 | Backend | Python, Pydantic, python-dotenv | Local commands, validated models and environment |
 | Extraction | PyMuPDF, Kreuzberg | PDF pages and Word text |
 | Retrieval and answers | LangChain, OpenAI | In-memory vector search and chat |
@@ -14,7 +14,7 @@ ReadYou currently runs as a local Python CLI. The Next.js starter has no HTTP co
 
 ## System Boundaries
 
-- `frontend/app/` renders the browser shell without a backend connection.
+- `frontend/app/` renders Cove. The client matches typed or suggested questions against prepared entries in `samples.ts` for the selected document. Answers and quotes are bundled with the page. Reloading resets the selection and question. There is no HTTP client for Q&A.
 - `backend/app/main.py` composes providers and runs commands.
 - `backend/app/ingestion.py` produces chunks. `backend/app/rag.py` indexes, retrieves and answers.
 - `backend/app/evaluation.py` consumes the pipeline and writes reports.

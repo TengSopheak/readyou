@@ -12,6 +12,7 @@ Paths start at the workspace root. Read [project instructions](../AGENTS.md) and
 | Investigate unsupported answers | `backend/app/rag.py` | `SYSTEM_PROMPT`, `NO_ANSWER`, `answer`, faithfulness in `evaluation.py` |
 | Change metrics or report formats | `backend/app/evaluation.py` | `backend/test_files/questions.jsonl` and `backend/test_files/questions_two_documents.jsonl`, report consumers in `main.py` |
 | Change the home page or metadata | `frontend/app/page.tsx` and `frontend/app/layout.tsx` | [UI context](../context/ui-context.md), `frontend/app/favicon.ico` |
+| Change Cove examples and visuals | `frontend/app/samples.ts`, `frontend/app/icons.tsx`, `frontend/public/cove.svg` and `frontend/public/readyou.svg` | `frontend/tests/samples.test.mjs`, [desktop](design/Cove.png) and [mobile](design/Cove-mobile.png) references |
 | Change theme or CSS processing | `frontend/app/globals.css` | `frontend/next.config.ts` and layout font variables |
 
 ## Interfaces and tooling

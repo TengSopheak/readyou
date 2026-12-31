@@ -14,11 +14,11 @@ Make document-only answering reliable and understandable while progressing towar
 
 - Local PDF and Word extraction, overlapping chunks and in-memory dense retrieval.
 - Single-question generation with evidence, retrieval-only and full evaluation, versioned answers.
-- Next.js home page with a centered ReadYou placeholder.
+- Responsive Cove home page with local example questions, quotations and an insufficient-evidence example.
 
 ## In Progress
 
-No active feature assignment established by this documentation pass.
+The [Cove frontend](ui-context.md) is a standalone demo. Live Q&A and uploads remain open.
 
 ## Next Up
 
