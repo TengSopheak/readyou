@@ -1,73 +1,86 @@
-export type Example = {
-    question: string;
-    answer: string;
-    quote?: string;
-    excerpt?: number;
-};
-
 export const samples = [
     {
         title: "Reflective Essay",
         file: "dana_teng_reflection.docx",
         unsupported: "How many students used the tutor?",
-        examples: [
-            {
-                question: "Who is Prerng Rean for?",
-                answer: "Prerng Rean is a math tutor for Cambodian students preparing for the Grade 12 national exam.",
-                quote: "In CSCI 441, my team built Prerng Rean, a math tutor for Cambodian students preparing for the Grade 12 national exam.",
-                excerpt: 1,
-            },
-            {
-                question: "Why use official exam papers?",
-                answer: "The papers helped the team create realistic practice questions and check the tutor’s answers.",
-                quote: "I looked for official papers so the examples would reflect what students see on the actual exam. Those examples gave us a way to check the tutor’s answers.",
-                excerpt: 2,
-            },
-            {
-                question: "What did the database make possible?",
-                answer: "It let students return to a previous chat after they finished studying for the day.",
-                quote: "The exam papers showed us the kinds of questions students need to practice. The database helped us build a chat that students could come back to after they finished studying for the day.",
-                excerpt: 1,
-            },
+        questions: [
+            "Who is Prerng Rean for?",
+            "Why use official exam papers?",
+            "What did the database make possible?",
         ],
     },
     {
         title: "Internship Report",
         file: "sopheak_teng_intern.docx",
         unsupported: "How many surveys were completed?",
-        examples: [
-            {
-                question: "Where was the internship?",
-                answer: "The internship was at the University of Cambodia, in internal quality assurance and accreditation.",
-                quote: "I worked as an Internal Quality Assurance and Accreditation Intern at the University of Cambodia.",
-                excerpt: 1,
-            },
-            {
-                question: "Why change the survey forms?",
-                answer: "Students typed in instructor names. With more than 50 instructors, spelling differences made it hard to group responses.",
-                quote: "In the original student survey, students had to type their instructors’ names. With more than 50 instructors, misspellings made it hard to group responses by instructor.",
-                excerpt: 2,
-            },
-            {
-                question: "What was the main contribution?",
-                answer: "The intern’s main contribution was reorganizing the survey forms.",
-                quote: "My main contribution was reorganizing the survey forms.",
-                excerpt: 2,
-            },
+        questions: [
+            "Where was the internship?",
+            "Why change the survey forms?",
+            "What was the main contribution?",
         ],
     },
 ];
 
-export function findExample(sample: typeof samples[number], question: string): Example {
-    const normalize = (value: string) => value.toLowerCase().replace(/\?$/, "").trim();
-    const key = normalize(question);
-    const match = sample.examples.find(example => normalize(example.question) === key);
-    if (match) return match;
+export type Result = {
+    question: string;
+    answer: string;
+    passages: string[];
+};
 
-    return {
-        question,
-        answer: key === normalize(sample.unsupported)
-            ? "I don’t have enough information in this excerpt to answer."
-            : "This demo only answers sample questions. Choose a suggestion below to see the original passage.",
-    };
+const apiUrl = "http://127.0.0.1:8000/api/ask";
+// A cold index can require separate document embedding, query embedding and chat calls.
+const requestTimeout = 100_000;
+
+const errors: Record<number, string> = {
+    404: "This document is unavailable. Choose another document.",
+    422: "Check your question and make sure the document contains readable text.",
+    429: "The answer service is busy. Try again later.",
+    502: "The answer provider couldn’t respond. Try again later.",
+    503: "The document or answer service is unavailable. Check the backend configuration.",
+    504: "The answer service timed out. Try again.",
+};
+
+// Paired ** around text, so exponents such as a**2 and names such as **kwargs stay as written.
+const boldMarkers = /(?<![\w*])\*\*(?=[^\s*])([^*\n]*[^\s*])\*\*(?![\w*])/;
+
+/** Splits an answer at Markdown bold. Odd positions in the result are the bold runs. */
+export function splitBold(text: string): string[] {
+    return text.split(boldMarkers);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null;
+}
+
+export async function askDocument(document: string, question: string): Promise<Result> {
+    const signal = AbortSignal.timeout(requestTimeout);
+    let response: Response;
+    let data: unknown;
+    try {
+        response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ document, question }),
+            signal,
+        });
+        if (response.ok) data = await response.json();
+    } catch (error) {
+        if (signal.aborted) throw new Error(errors[504], { cause: error });
+        if (error instanceof SyntaxError) throw new Error("Invalid server response.", { cause: error });
+        throw new Error("Couldn’t reach ReadYou. Check that the backend is running.", { cause: error });
+    }
+
+    if (!response.ok) throw new Error(errors[response.status] ?? "Unable to answer. Please try again.");
+    if (!isRecord(data) || typeof data.text !== "string" || !data.text.trim() || !Array.isArray(data.evidence)) {
+        throw new Error("Invalid server response.");
+    }
+
+    const passages = data.evidence.map((hit: unknown) => {
+        if (!isRecord(hit) || !isRecord(hit.chunk) || hit.chunk.source !== document ||
+            typeof hit.chunk.text !== "string" || !hit.chunk.text.trim()) {
+            throw new Error("Invalid document evidence.");
+        }
+        return hit.chunk.text;
+    });
+    return { question, answer: data.text, passages };
 }

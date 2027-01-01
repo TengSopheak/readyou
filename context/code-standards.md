@@ -18,7 +18,7 @@ Use Tailwind utilities. Consult [UI context](ui-context.md) before changing typo
 
 ## API Routes
 
-No HTTP routes exist. The current interface is `main.py`. Preserve command validation, JSON output and separate error diagnostics. Keep Pydantic data contracts explicit. Define authentication, document access and input validation before exposing a network interface.
+`main.py` holds the one route, `POST /api/ask`, and the CLI. Preserve command validation, JSON output and separate error diagnostics. Keep Pydantic data contracts explicit. The route is for loopback use only. Define authentication and per-user document access before exposing it further.
 
 ## Data and Storage
 

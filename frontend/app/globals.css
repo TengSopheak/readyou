@@ -142,7 +142,7 @@ main:has(.result) {
     margin: 15px 0;
 }
 
-.answer { font-size: 1.125rem; line-height: 1.62; }
+.answer { font-size: 1.125rem; line-height: 1.62; white-space: pre-line; }
 
 blockquote {
     margin: 24px 0 10px;

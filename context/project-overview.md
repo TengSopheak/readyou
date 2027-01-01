@@ -2,7 +2,7 @@
 
 ## Overview
 
-ReadYou aims to let people upload PDF and DOCX documents and ask questions conversationally. The working backend accepts local files or folders and answers one question at a time. The Cove frontend demonstrates document Q&A with prepared samples and no backend connection.
+ReadYou aims to let people upload PDF and DOCX documents and ask questions conversationally. The CLI accepts local files or folders and answers one question at a time. The Cove frontend asks the local API about one of two allow-listed local documents at a time. Upload is not built.
 
 ## Goals
 
@@ -12,7 +12,7 @@ ReadYou aims to let people upload PDF and DOCX documents and ask questions conve
 
 ## Core User Flow
 
-1. Supply a document or collection (currently by path).
+1. Supply a document or collection (by path in the CLI, by choosing an allow-listed file in Cove).
 2. Extract text and build a searchable passage index.
 3. Ask a question and retrieve relevant passages.
 4. Review the answer and evidence or receive an insufficient-information response.

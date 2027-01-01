@@ -1,23 +1,31 @@
 # ReadYou architecture
 
-ReadYou currently runs as a local Python CLI. The Next.js Cove demo has no HTTP connection to the pipeline. Browser uploads and conversational history are product goals.
+ReadYou runs on one machine as a Next.js frontend and a FastAPI service over the Python pipeline, with a CLI for local paths and evaluation. Browser uploads and conversational history are product goals.
 
 ## Stack
 
 | Layer | Technology | Role |
 | --- | --- | --- |
-| Interface | Next.js 16, React 19, TypeScript, Tailwind 4 | Local sample Q&A |
-| Backend | Python, Pydantic, python-dotenv | Local commands, validated models and environment |
+| Interface | Next.js 16, React 19, TypeScript, Tailwind 4 | Document Q&A in the browser |
+| Backend | Python, FastAPI, Uvicorn, Pydantic, python-dotenv | Loopback API, local commands, validated models and environment |
 | Extraction | PyMuPDF, Kreuzberg | PDF pages and Word text |
 | Retrieval and answers | LangChain, OpenAI | In-memory vector search and chat |
 | Evaluation | DeepEval | Reference-based and context-based metrics |
 
 ## System Boundaries
 
-- `frontend/app/` renders Cove. The client matches typed or suggested questions against prepared entries in `samples.ts` for the selected document. Answers and quotes are bundled with the page. Reloading resets the selection and question. There is no HTTP client for Q&A.
-- `backend/app/main.py` composes providers and runs commands.
+- `frontend/app/` renders Cove. `samples.ts` lists the two documents and suggested questions, calls the API and validates its responses. Reloading resets the selection and question.
+- `backend/app/main.py` serves the API, composes providers and runs commands.
 - `backend/app/ingestion.py` produces chunks. `backend/app/rag.py` indexes, retrieves and answers.
 - `backend/app/evaluation.py` consumes the pipeline and writes reports.
+
+## Browser request flow
+
+1. The browser posts `{ "document", "question" }` to `http://127.0.0.1:8000/api/ask`. The document is an allow-listed filename, never a path. The trimmed question has 1–240 characters and extra fields are rejected.
+2. Trusted hosts are `localhost` and `127.0.0.1`. CORS and the route both restrict origins to those hosts on ports 3000, 3107 and 8000. The dev server also needs `allowedDevOrigins` for 127.0.0.1.
+3. Each backend process builds one index per document on first use and rebuilds it after the file's modification time changes. API provider calls do not retry.
+4. Success returns `text` and `evidence` with `Cache-Control: no-store`. Evidence is emptied only when `text` exactly equals `NO_ANSWER`. Errors use 403, 404, 422, 429, 502, 503 and 504.
+5. The client accepts evidence only from the selected document, shows an error instead of any fallback answer and times out after 100 seconds. It renders paired `**bold**` and line breaks. Other Markdown shows as typed.
 
 ## Storage Model
 
@@ -25,7 +33,7 @@ Local documents and JSONL cases are inputs. The index lives only in a pipeline i
 
 ## Auth and Access Model
 
-Local filesystem access determines which inputs can be read. Provider credentials enable model calls. No user identity, ownership checks or tenant isolation exist. Do not expose local path selection as a public upload mechanism.
+Local filesystem access determines which inputs the CLI can read. The API reads only its two allow-listed documents and has no authentication, so keep it on loopback. Provider credentials stay in the backend. No user identity, ownership checks or tenant isolation exist. Do not expose local path selection as a public upload mechanism.
 
 ## Invariants
 
@@ -39,7 +47,7 @@ Local filesystem access determines which inputs can be read. Provider credential
 1. `backend/app/main.py` loads dotenv, validates command inputs and passes a chunk iterator to the chosen operation. `chunks` serializes passages locally without building an index.
 2. `ingestion.py` reads one file or recursively sorts supported files. PyMuPDF yields text per PDF page without OCR. Kreuzberg extracts Word text as one section with caching disabled. Beyond PDF and DOCX, the suffix filter accepts DOC, DOCM, DOT, DOTX and DOTM. Acceptance alone does not verify extraction quality.
 3. Windows contain up to 180 words with 30 shared by default. Overlap must be nonnegative and smaller than size. PDF windows stay on one page. IDs combine relative path, PDF page where applicable and chunk number. Numbering starts at one.
-4. `rag.py` rejects duplicate IDs and converts chunks into LangChain documents with source and page metadata. `InMemoryVectorStore` uses OpenAI `text-embedding-3-small`. Each model command constructs a fresh pipeline. Evaluation reuses it across questions.
+4. `rag.py` rejects duplicate IDs and converts chunks into LangChain documents with source and page metadata. `InMemoryVectorStore` uses OpenAI `text-embedding-3-small`. Each model command constructs a fresh pipeline. Evaluation reuses it across questions and the API reuses it across requests.
 5. `retrieve` requires a nonblank question and positive `top_k`. It returns up to five scored chunks by default in similarity order. There is no lexical search, reranker or minimum relevance threshold.
 
 ## Answer contract and limits

@@ -1,22 +1,152 @@
-"""Run the backend with python -m backend.app.main."""
+"""Serve ReadYou with FastAPI or run the local document CLI."""
 
 import json
 import sys
 from collections.abc import Iterable, Iterator
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
-from os import devnull
+from os import devnull, getenv
 from pathlib import Path
+from threading import Lock
 
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from openai import APITimeoutError, OpenAIError, RateLimitError
+from pydantic import BaseModel, Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 if not __package__:
     # A direct launch needs the project root to find the backend package.
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from backend.app.ingestion import DEFAULT_CHUNK_WORDS, DEFAULT_OVERLAP_WORDS, Chunk, load_chunks
+from backend.app.rag import NO_ANSWER, Answer, RAGPipeline
 
 load_dotenv()  # OpenAI reads its credentials from the environment.
+
+DEFAULT_MODEL = "gpt-5.4-mini"
+DOCUMENT_ROOT = Path(__file__).resolve().parents[1] / "test_files" / "documents"
+DOCUMENTS = {
+    name: DOCUMENT_ROOT / name
+    for name in ["dana_teng_reflection.docx", "sopheak_teng_intern.docx"]
+}
+LOCAL_ORIGINS = [
+    f"http://{host}:{port}"
+    for host in ["localhost", "127.0.0.1"]
+    for port in [3000, 3107, 8000]
+]
+app = FastAPI(title="ReadYou")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+app.add_middleware(
+    CORSMiddleware, allow_origins=LOCAL_ORIGINS, allow_methods=["POST"], allow_headers=["Content-Type"],
+)
+
+
+class Question(BaseModel, extra="forbid", str_strip_whitespace=True):
+    """A Cove document identifier and one nonblank question."""
+
+    document: str = Field(min_length=1, max_length=128)
+    question: str = Field(min_length=1, max_length=240)
+
+
+def _build_pipeline(
+    chunks: Iterable[Chunk], model_name: str | None, *, retries: int = 2,
+) -> RAGPipeline:
+    """Index passages with OpenAI and optionally configure answer generation.
+
+    Args:
+        chunks: Extracted passages for one index.
+        model_name: Chat model, or None for retrieval only.
+        retries: Provider retries per call.
+
+    Returns:
+        The in-memory retrieval pipeline.
+    """
+    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+
+    embeddings = OpenAIEmbeddings(model="text-embedding-3-small", timeout=30.0, max_retries=retries)
+    model = None
+    if model_name is not None:
+        model = ChatOpenAI(
+            model=model_name, timeout=30.0, max_retries=retries, use_responses_api=True, store=False,
+        )
+    return RAGPipeline(chunks, embeddings, model)
+
+
+_index_locks = {name: Lock() for name in DOCUMENTS}
+_pipelines: dict[str, RAGPipeline] = {}
+_modified: dict[str, int] = {}
+
+
+def _document_pipeline(name: str) -> RAGPipeline:
+    """Reuse a document index until the file changes, building it once per worker.
+
+    Args:
+        name: Server-approved document name.
+
+    Returns:
+        An index containing only the selected document.
+
+    Raises:
+        HTTPException: The file is unavailable, empty or unreadable.
+    """
+    path = DOCUMENTS[name]
+    with _index_locks[name]:
+        if not path.is_file() or path.resolve().parent != DOCUMENT_ROOT:
+            raise HTTPException(404, "Document unavailable.")
+        modified = path.stat().st_mtime_ns
+        if _modified.get(name) != modified:
+            try:
+                chunks = list(load_chunks(path))
+            except ValueError as error:
+                raise HTTPException(422, "Unable to read the document.") from error
+            if not chunks:
+                raise HTTPException(422, "The document has no readable text.")
+            _pipelines[name] = _build_pipeline(chunks, DEFAULT_MODEL, retries=0)
+            _modified[name] = modified
+        return _pipelines[name]
+
+
+@app.post("/api/ask")
+def ask(question: Question, request: Request, response: Response) -> Answer:
+    """Answer a local Cove question using only the selected document.
+
+    Args:
+        question: Validated document and question.
+        request: Incoming HTTP request used to restrict browser origins.
+        response: Outgoing response with caching disabled.
+
+    Returns:
+        The answer and ranked passages, with no passages shown for abstentions.
+
+    Raises:
+        HTTPException: Invalid access, unavailable document or provider failure.
+    """
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in LOCAL_ORIGINS:
+        raise HTTPException(403, "Origin not allowed.")
+    if question.document not in DOCUMENTS:
+        raise HTTPException(404, "Document unavailable.")
+    if not getenv("OPENAI_API_KEY", "").strip():
+        raise HTTPException(503, "The answer provider is not configured.")
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        pipeline = _document_pipeline(question.document)
+        result = pipeline.answer(question.question)
+    except APITimeoutError as error:
+        raise HTTPException(504, "The answer provider timed out.") from error
+    except RateLimitError as error:
+        raise HTTPException(429, "The answer provider is busy. Try again later.") from error
+    except OpenAIError as error:
+        raise HTTPException(502, "The answer provider is unavailable.") from error
+    except OSError as error:
+        raise HTTPException(503, "Unable to access the document.") from error
+    except RuntimeError as error:
+        raise HTTPException(502, "Unable to generate an answer.") from error
+    if result.text == NO_ANSWER:
+        return Answer(text=NO_ANSWER, evidence=[])
+    return result
+
 
 PROGRAM = "python -m backend.app.main"
 COMMAND_INPUTS = {
@@ -44,7 +174,7 @@ class RunSettings(BaseModel, frozen=True):
     chunk_words: int = DEFAULT_CHUNK_WORDS
     overlap_words: int = DEFAULT_OVERLAP_WORDS
     top_k: int = 5
-    model: str = "gpt-5.4-mini"
+    model: str = DEFAULT_MODEL
     retrieval_only: bool = False
     judge_model: str | None = None
 
@@ -180,11 +310,6 @@ def _console_words() -> list[str]:
 
 def _run_with_models(settings: RunSettings, chunks: Iterable[Chunk]) -> dict | list[list[dict]]:
     """Use OpenAI models to answer a question or run a DeepEval report."""
-    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-    from openai import OpenAIError
-
-    from backend.app.rag import RAGPipeline
-
     try:
         with ExitStack() as output:
             if settings.command == "evaluate":
@@ -193,11 +318,7 @@ def _run_with_models(settings: RunSettings, chunks: Iterable[Chunk]) -> dict | l
                 output.enter_context(redirect_stdout(sink))
                 output.enter_context(redirect_stderr(sink))
 
-            embeddings = OpenAIEmbeddings(model="text-embedding-3-small", timeout=30.0)
-            model = None
-            if not settings.retrieval_only:
-                model = ChatOpenAI(model=settings.model, timeout=30.0, use_responses_api=True, store=False)
-            pipeline = RAGPipeline(chunks, embeddings, model)
+            pipeline = _build_pipeline(chunks, None if settings.retrieval_only else settings.model)
             if settings.command == "ask":
                 return pipeline.answer(settings.question, top_k=settings.top_k).model_dump(mode="json")
 

@@ -4,7 +4,7 @@ Update after every meaningful implementation change.
 
 ## Current Phase
 
-Basic RAG with evaluation implemented locally. Browser integration remains open.
+Basic RAG with evaluation and a local browser connection. Grounding reliability and upload remain open.
 
 ## Current Goal
 
@@ -14,15 +14,20 @@ Make document-only answering reliable and understandable while progressing towar
 
 - Local PDF and Word extraction, overlapping chunks and in-memory dense retrieval.
 - Single-question generation with evidence, retrieval-only and full evaluation, versioned answers.
-- Responsive Cove home page with local example questions, quotations and an insufficient-evidence example.
+- Responsive [Cove frontend](ui-context.md) answering live questions through the local FastAPI service, with API tests.
 
 ## In Progress
 
-The [Cove frontend](ui-context.md) is a standalone demo. Live Q&A and uploads remain open.
+Nothing. Uploads remain open.
 
 ## Next Up
 
-Suggested first check, pending prioritization, is to test abstention with irrelevant but high-ranking passages. Hybrid retrieval remains optional.
+Fix unreliable abstention, pending prioritization. Observed on 2027-01-01 with `gpt-5.4-mini`:
+
+- "Who is Prerng Rean for?" against the internship report, which never mentions it, once produced an invented answer in 12 tries.
+- Some abstentions are reworded or use a typographic apostrophe. They miss the exact `NO_ANSWER` match, so the page shows passages under them.
+
+Measure any prompt change with repeated trials. Adding one formatting sentence to `SYSTEM_PROMPT` lowered exact abstention from 28 to 21 of 30, so it was reverted. Hybrid retrieval remains optional.
 
 ## Open Questions
 
@@ -36,4 +41,4 @@ The pipeline reuses a single in-memory index across evaluation cases, avoiding r
 
 ## Session Notes
 
-See [worklog](../docs/worklog.md) for verification scope. The frontend has its own Git repository. Root and backend files are outside it.
+See [worklog](../docs/worklog.md) for verification scope. The workspace root is one Git repository. `backend/test_files/` is ignored, so a fresh clone lacks the two documents the API serves.
