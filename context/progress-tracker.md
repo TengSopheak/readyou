@@ -15,11 +15,11 @@ Make document-only answering reliable and understandable while progressing towar
 - Local PDF and Word extraction, overlapping chunks and in-memory dense retrieval.
 - Single-question generation with evidence, retrieval-only and full evaluation, versioned answers.
 - Responsive [Cove frontend](ui-context.md) answering live questions through the local FastAPI service, with API tests.
-- Landing page sections around the question box, with placeholder log in and sign up links, diagrams, a decline chart and scene motion.
+- Landing page sections around the question box, with placeholder log in and sign up links, step diagrams, a claim check, a lighthouse decline scene, a data crossing map, scene motion, characters and a full-width footer name.
 
 ## In Progress
 
-Nothing. Uploads remain open.
+Uploads remain open.
 
 ## Next Up
 

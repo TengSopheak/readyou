@@ -1,3 +1,18 @@
+import type { ReactNode } from "react";
+
+/** The cove's sailing boat. Children are drawn on top, in its coordinates. */
+export function Boat({ className, children }: { className: string; children: ReactNode }) {
+    return (
+        <svg className={className} viewBox="-34 -80 68 104" aria-hidden="true">
+            <path d="M-32 1H29L19 8H-21Z" fill="#173e4a" />
+            <path d="M-4-77V0" stroke="#3e5758" strokeWidth="2" />
+            <path className="sail" d="M-1-75Q23-46 26-5H-1Z" />
+            <path d="M-8-60V-6H-29Z" fill="#e7774c" />
+            {children}
+        </svg>
+    );
+}
+
 /**
  * The cove landscape. The sun, gulls and boat sit outside cove.svg so they can move
  * without repainting it. The boat sails while `sailing` is set and then stays put.
@@ -15,13 +30,12 @@ export function Scene({ sailing = false }: { sailing?: boolean }) {
                 <use href="#gull" transform="translate(260 205) scale(.9) rotate(14)" />
             </svg>
             <span className="land" />
-            <svg className="boat" viewBox="-34 -80 68 104">
-                <path d="M-32 1H29L19 8H-21Z" fill="#173e4a" />
-                <path d="M-4-77V0" stroke="#3e5758" strokeWidth="2" />
-                <path className="sail" d="M-1-75Q23-46 26-5H-1Z" />
-                <path d="M-8-60V-6H-29Z" fill="#e7774c" />
+            <Boat className="boat">
+                <path d="M7 2Q6-13 14-13T21 2Z" fill="#173e4a" />
+                <circle cx="13" cy="-18" r="4.5" fill="#173e4a" />
+                <path d="M0-10 7-7V0L0-3Z" fill="#ffac72" />
                 <path d="M-16 12H20M-22 17H13M-6 22H22" stroke="#397478" strokeWidth="2" />
-            </svg>
+            </Boat>
         </div>
     );
 }

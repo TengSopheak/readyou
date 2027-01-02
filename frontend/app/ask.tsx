@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { Gull } from "./characters";
 import { Icon } from "./icons";
 import { askDocument, samples, splitBold, type Result } from "./samples";
 import { Scene } from "./scene";
@@ -28,7 +29,7 @@ export function AskUnsupported() {
     const { sample, pending, askFromSection } = useContext(AskContext);
     return (
         <button className="outlined" disabled={pending} onClick={() => askFromSection(sample.unsupported)}>
-            <Icon name="diagonal" />{sample.unsupported}
+            Try one on the sample document
         </button>
     );
 }
@@ -97,6 +98,7 @@ export function Ask({ children }: { children: ReactNode }) {
                 <div className="hero mx-auto text-center">
                     {result ? (
                         <article className="result text-left">
+                            <Gull className="perch" />
                             <div className="flex items-center justify-between">
                                 <button className="quiet" disabled={pending} onClick={reset}>
                                     <Icon name="back" />New question
@@ -131,6 +133,7 @@ export function Ask({ children }: { children: ReactNode }) {
                         event.preventDefault();
                         ask(input.current?.value ?? "");
                     }}>
+                        {!result && <Gull className="perch" />}
                         <input
                             ref={input}
                             readOnly={pending}

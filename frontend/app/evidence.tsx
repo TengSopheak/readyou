@@ -1,59 +1,74 @@
 "use client";
 
 import { useState } from "react";
+import { Gull } from "./characters";
+import { Icon } from "./icons";
 
-// An invented document, so no private text ships with the page.
+// An invented notice and answer, so no private text ships with the page. The last claim is wrong on purpose.
 const claims = [
-    "The winter timetable runs from November 1 to March 31.",
-    "Boats leave the east pier every 90 minutes.",
-    "Bicycles travel free after 9:30.",
+    {
+        text: "The winter timetable runs from November 1 to March 31.",
+        source: { before: "From ", match: "November 1 to March 31", after: ", the harbor ferry follows its winter timetable." },
+        supported: true,
+        verdict: "The dates match.",
+    },
+    {
+        text: "Boats leave the east pier every 90 minutes.",
+        source: { before: "Boats leave the east pier ", match: "every 90 minutes", after: ", starting at 7:00." },
+        supported: true,
+        verdict: "The times match.",
+    },
+    {
+        text: "The last crossing is at 20:00.",
+        source: { before: "The last crossing is at ", match: "19:00", after: "." },
+        supported: false,
+        verdict: "The notice says 19:00, not 20:00.",
+    },
 ];
 
-// Each sentence names the claim it supports, if any.
-const passages: { text: string; claim?: number }[][] = [
-    [
-        { text: "From November 1 to March 31, the harbor ferry follows its winter timetable.", claim: 0 },
-        { text: "Boats leave the east pier every 90 minutes, starting at 7:00.", claim: 1 },
-        { text: "The last crossing is at 19:00." },
-    ],
-    [
-        { text: "Dogs are welcome on the open deck." },
-        { text: "Bicycles travel free on any crossing after 9:30.", claim: 2 },
-        { text: "Before then, each bicycle needs its own ticket." },
-    ],
-];
+/** Keeps keyboard focus in place when a source line replaces the button that opened it. */
+function focusOnMount(element: HTMLElement | null) {
+    element?.focus({ preventScroll: true });
+}
 
+/** Lets the reader check three claims against their source lines and catch the wrong one. */
 export function Evidence() {
-    const [selected, setSelected] = useState(0);
+    // The first claim starts checked, as an example of what the button reveals.
+    const [checked, setChecked] = useState([0]);
+    const found = checked.some(index => !claims[index].supported);
 
     return (
-        <div className="grid items-start gap-x-16 gap-y-10 min-[860px]:grid-cols-2">
-            <div>
-                <p className="mb-5 font-semibold">When does the winter ferry run, and can I bring a bike?</p>
-                <div role="group" aria-label="Claims in the answer" className="-mx-3 grid gap-1">
-                    {claims.map((claim, index) => (
-                        <button key={claim} className="claim" aria-pressed={selected === index}
-                            aria-describedby={`support-${index}`} onClick={() => setSelected(index)}>
-                            {claim}
-                        </button>
-                    ))}
-                </div>
-            </div>
-            <figure className="sheet">
-                <figcaption>harbor-ferry-notice.pdf, a made-up example</figcaption>
-                {passages.map((passage, index) => (
-                    <p key={index}>
-                        {passage.map(({ text, claim }) => (
-                            <span key={text}>
-                                <span id={claim === undefined ? undefined : `support-${claim}`}
-                                    className="sentence" data-active={claim === selected}>
-                                    {text}
-                                </span>{" "}
-                            </span>
-                        ))}
-                    </p>
+        <>
+            <ol className="claims">
+                {claims.map(({ text, source, supported, verdict }, index) => (
+                    <li key={text}>
+                        <p id={`claim-${index}`} className="claim">{text}</p>
+                        {checked.includes(index) ? (
+                            <div className="proof outline-none" tabIndex={-1} ref={index === 0 ? undefined : focusOnMount}>
+                                <blockquote>{source.before}<mark>{source.match}</mark>{source.after}</blockquote>
+                                <p className="verdict" data-supported={supported}>
+                                    <Icon name={supported ? "check" : "close"} />{verdict}
+                                </p>
+                            </div>
+                        ) : (
+                            <div>
+                                <button className="outlined" aria-describedby={`claim-${index}`}
+                                    onClick={() => setChecked(current => [...current, index])}>
+                                    Check the notice
+                                </button>
+                            </div>
+                        )}
+                    </li>
                 ))}
-            </figure>
-        </div>
+            </ol>
+            <div className="tally" data-found={found}>
+                <Gull />
+                <p role="status">
+                    {found ? "Found it. One wrong hour, and you’d miss the last boat."
+                        : `${checked.length} of ${claims.length} checked.`}
+                </p>
+            </div>
+            <p className="hint mt-4">A made-up notice and answer, for illustration.</p>
+        </>
     );
 }

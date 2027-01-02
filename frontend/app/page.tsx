@@ -1,7 +1,10 @@
-import { Ask, AskUnsupported } from "./ask";
-import { DataFlow, DeclineChart, StepDiagram } from "./diagrams";
+import { Ask } from "./ask";
+import { Lookout, Seal } from "./characters";
+import { Crossing } from "./crossing";
+import { StepDiagram } from "./diagrams";
 import { Evidence } from "./evidence";
 import { Icon } from "./icons";
+import { Lighthouse } from "./lighthouse";
 import { Scene } from "./scene";
 import { SignUp, SiteFooter, SiteHeader } from "./site";
 
@@ -17,21 +20,6 @@ const steps = [
     {
         title: "Check the passages",
         text: "The answer comes with the passages it was written from. Open them and read for yourself.",
-    },
-];
-
-const dataUse = [
-    {
-        title: "Sent to OpenAI",
-        text: "The document’s text, to make it searchable. Then your question and the passages found for it, to write the answer. OpenAI’s own data policies apply.",
-    },
-    {
-        title: "Held in memory",
-        text: "The searchable copy of the document. It is gone when the ReadYou service stops.",
-    },
-    {
-        title: "Not saved by ReadYou",
-        text: "Your questions and answers. Reload this page and they are gone.",
     },
 ];
 
@@ -70,66 +58,52 @@ export default function Home() {
                 <Ask>
                     <section id="how-it-works" className="section">
                         <h2>How it works</h2>
-                        <ol className="mt-12 grid gap-x-10 gap-y-9 min-[760px]:grid-cols-3">
+                        <ol className="steps mt-12 grid gap-x-10 gap-y-9 min-[760px]:grid-cols-3">
                             {steps.map((step, index) => (
                                 <li key={step.title}>
                                     <StepDiagram step={index} />
                                     <h3><span className="step" aria-hidden="true">{index + 1}</span>{step.title}</h3>
-                                    <p className="mt-2 max-w-[36ch] text-[var(--sub)]">{step.text}</p>
+                                    <p className="mt-2 text-[var(--sub)] min-[760px]:max-w-[36ch]">{step.text}</p>
                                 </li>
                             ))}
                         </ol>
                     </section>
 
-                    <div className="bg-[#eff5f1]">
+                    <section className="section">
+                        <h2>Check each claim against the source</h2>
+                        <p className="intro">
+                            An answer can read well and still get a detail wrong. One of these three doesn’t
+                            match the ferry notice. Can you find it?
+                        </p>
+                        <Evidence />
+                    </section>
+
+                    <div className="night">
                         <section className="section">
-                            <h2>Check each claim against the source</h2>
-                            <p className="intro mb-12">
-                                ReadYou gives you the passages. Matching a claim to its sentence is your part.
-                                Select a claim to see where it came from.
+                            <h2>Not in the document? It should say so</h2>
+                            <p className="intro">
+                                ReadYou is told to decline when the passages don’t support an answer.
                             </p>
-                            <Evidence />
+                            <Lighthouse />
                         </section>
                     </div>
 
-                    <section className="section">
-                        <div className="grid items-center gap-x-16 gap-y-12 min-[860px]:grid-cols-2">
-                            <div>
-                                <h2>Not in the document? It should say so</h2>
-                                <p className="intro mb-7">
-                                    ReadYou is told to decline when the passages don’t support an answer.
-                                    It can still miss, so check these replies too. Try a question the sample doesn’t cover.
-                                </p>
-                                <AskUnsupported />
-                            </div>
-                            <figure>
-                                <p className="font-semibold">How much is a monthly ferry pass?</p>
-                                <blockquote className="reply">
-                                    I don’t have enough information in the provided sources to answer.
-                                </blockquote>
-                                <figcaption>The ferry notice never mentions passes.</figcaption>
-                            </figure>
+                    <section id="privacy" className="crossing">
+                        <div className="section">
+                            <h2>Where your text goes</h2>
+                            <p className="intro">
+                                Some of it leaves your computer. Here is what crosses, and what stays.
+                            </p>
                         </div>
-                        <div className="mt-14 border-t border-[var(--edge)] pt-10">
-                            <DeclineChart />
-                        </div>
-                    </section>
-
-                    <section id="privacy" className="section">
-                        <h2>Where your text goes</h2>
-                        <DataFlow />
-                        <dl className="mt-10">
-                            {dataUse.map(item => (
-                                <div key={item.title} className="grid gap-x-16 gap-y-1 border-t border-[var(--edge)] py-6 last:border-b min-[760px]:grid-cols-[1fr_2fr]">
-                                    <dt className="font-semibold">{item.title}</dt>
-                                    <dd className="max-w-[62ch] text-[var(--sub)]">{item.text}</dd>
-                                </div>
-                            ))}
-                        </dl>
+                        <Crossing />
+                        <p className="kept">ReadYou doesn’t save your questions or answers.</p>
                     </section>
 
                     <section id="questions" className="section grid gap-x-16 gap-y-9 min-[860px]:grid-cols-[1fr_2fr]">
-                        <h2>Questions</h2>
+                        <div className="asking">
+                            <h2>Questions</h2>
+                            <Lookout />
+                        </div>
                         <div>
                             {questions.map(item => (
                                 <details key={item.question} className="faq">
@@ -148,6 +122,7 @@ export default function Home() {
                             <a className="action quiet" href="#ask">Ask a question</a>
                         </div>
                         <Scene />
+                        <Seal />
                     </section>
                 </Ask>
             </main>

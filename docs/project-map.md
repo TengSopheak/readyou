@@ -13,11 +13,14 @@ The [root README](../README.md) covers setup, running, the API and troubleshooti
 | Investigate poor retrieval | `backend/app/rag.py` | `RAGPipeline.retrieve`, embedding setup in `main.py`, retrieval-only scores |
 | Investigate unsupported answers | `backend/app/rag.py` | `SYSTEM_PROMPT`, `NO_ANSWER`, `answer`, faithfulness in `evaluation.py` |
 | Change metrics or report formats | `backend/app/evaluation.py` | `backend/test_files/questions.jsonl` and `backend/test_files/questions_two_documents.jsonl`, report consumers in `main.py` |
-| Change landing page sections, copy or metadata | `frontend/app/page.tsx`, `frontend/app/evidence.tsx` (claim example) and `frontend/app/layout.tsx` | [UI context](../context/ui-context.md), `frontend/app/favicon.ico` |
+| Change landing page sections, copy or metadata | `frontend/app/page.tsx`, `frontend/app/evidence.tsx` (claim check) and `frontend/app/layout.tsx` | [UI context](../context/ui-context.md), `frontend/app/favicon.ico` |
 | Change the question box, answers or document picker | `frontend/app/ask.tsx` | `frontend/app/samples.ts`, [UI context](../context/ui-context.md) |
 | Change the landscape and its motion | `frontend/app/scene.tsx` and the motion block in `frontend/app/globals.css` | `frontend/public/cove.svg`, `frontend/public/cove-dusk.svg`, [UI context](../context/ui-context.md) |
-| Change diagrams or the decline chart | `frontend/app/diagrams.tsx` and `frontend/app/play.tsx` | Measurement in [progress](../context/progress-tracker.md) |
-| Change the header, footer or account links | `frontend/app/site.tsx` | `accountLinks`, section IDs in `page.tsx` |
+| Change the How it works drawings | `frontend/app/diagrams.tsx` and `frontend/app/play.tsx` | [UI context](../context/ui-context.md) |
+| Change the lighthouse or its 28 of 30 figure | `frontend/app/lighthouse.tsx` | Measurement in [progress](../context/progress-tracker.md) |
+| Change the map of where text goes | `frontend/app/crossing.tsx` and `Boat` in `frontend/app/scene.tsx` | [Provider boundaries](../context/architecture.md) |
+| Change the gull, seal or mooring post | `frontend/app/characters.tsx` and the gull rules in `frontend/app/globals.css` | [UI context](../context/ui-context.md) |
+| Change the header, footer name or account links | `frontend/app/site.tsx` | `accountLinks`, section IDs in `page.tsx` |
 | Change the browser API or its contract | `ask` in `backend/app/main.py` and `askDocument` in `frontend/app/samples.ts` | `backend/tests/test_api.py`, `DOCUMENTS`, allowed origins, `frontend/next.config.ts` |
 | Change suggested questions and visuals | `frontend/app/samples.ts`, `frontend/app/icons.tsx`, `frontend/public/cove.svg` and `frontend/public/readyou.svg` | `frontend/tests/samples.test.mjs`, [desktop](design/Cove.png) and [mobile](design/Cove-mobile.png) references |
 | Change theme or CSS processing | `frontend/app/globals.css` | `frontend/next.config.ts` and layout font variables |

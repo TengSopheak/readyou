@@ -39,3 +39,15 @@ ESLint, TypeScript, production build and 5 frontend tests passed. Headless Chrom
 Added step diagrams, a data flow diagram, a chart of the recorded 28 of 30 decline result and a moving landscape. Moved the sun, gulls and boat out of `cove.svg` into `scene.tsx` and added the pre-tinted `cove-dusk.svg`, which replaced a live CSS tint that took about 100 ms in one scroll frame. Answers arrive with a view transition. CSS and browser APIs only, no new dependency or backend change.
 
 ESLint, TypeScript, production build and 5 frontend tests passed. 124 headless Chrome checks passed at 1440 and 360 px with motion on and reduced, using mocked API responses. Layout was also reviewed at 820 px. Median scroll frame was 6 ms, with single frames up to 57 ms where a landscape first paints. Live answers, Firefox, Safari and real phones were not tested.
+
+## 2027-01-01 - Mobile fit, characters and footer name
+
+How it works now fills the section below 760 px, where its drawings had stopped at 320 px. From 520 px each drawing sits beside its text. Added the gull, seal and boat reader in `characters.tsx` and `scene.tsx`, and a full-width READYOU above the footer links. Redesigns of three sections are proposed and not built. No dependency or backend changes.
+
+ESLint, TypeScript, production build and 5 frontend tests passed. 124 headless Chrome checks passed on the production build at 1440 and 360 px with motion on and reduced, using mocked API responses. Eleven widths from 320 to 1920 px had no overflow. Scripted `click()` calls cannot interrupt a smooth scroll in Chrome, even on a bare page, so test section links with real input. Live answers, Firefox, Safari and real phones were not tested.
+
+## 2027-01-01 - Claim, decline and data redesigns
+
+Built the three designs the user picked. The claim section asks the reader to find the one wrong claim (`evidence.tsx`), a lighthouse beam searches the notice before the decline reply (`lighthouse.tsx`) and a sea crossing maps what goes to OpenAI and back (`crossing.tsx`). They replace the highlighted sheet, decline chart, flow boxes and data list. `Boat` in `scene.tsx` is now shared. No dependency or backend changes.
+
+ESLint, TypeScript, production build and 5 frontend tests passed. 128 headless Chrome checks passed on the production build at 1440 and 360 px with motion on and reduced, using mocked API responses. Thirteen widths from 320 to 1920 px had no overflow. Live answers, Firefox, Safari and real phones were not tested.
