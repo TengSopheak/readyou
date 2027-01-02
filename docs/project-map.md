@@ -23,6 +23,7 @@ The [root README](../README.md) covers setup, running, the API and troubleshooti
 | Change the header, footer name or account links | `frontend/app/site.tsx` | `accountLinks`, section IDs in `page.tsx` |
 | Change the browser API or its contract | `ask` in `backend/app/main.py` and `askDocument` in `frontend/app/samples.ts` | `backend/tests/test_api.py`, `DOCUMENTS`, allowed origins, `frontend/next.config.ts` |
 | Change suggested questions and visuals | `frontend/app/samples.ts`, `frontend/app/icons.tsx`, `frontend/public/cove.svg` and `frontend/public/readyou.svg` | `frontend/tests/samples.test.mjs`, [desktop](design/Cove.png) and [mobile](design/Cove-mobile.png) references |
+| Use Supabase or add accounts | `frontend/lib/supabase/` | `frontend/.env.example`, `accountLinks` in `site.tsx`, [access model](../context/architecture.md) |
 | Change theme or CSS processing | `frontend/app/globals.css` | `frontend/next.config.ts` and layout font variables |
 
 ## Interfaces and tooling
@@ -30,6 +31,6 @@ The [root README](../README.md) covers setup, running, the API and troubleshooti
 The sole browser page is `/` and the sole API route is `POST /api/ask`. No shared component library, authentication handlers, database schemas or migrations were found. Python modules share Pydantic models directly. [Runtime architecture](../context/architecture.md) traces their contracts.
 
 - `backend/test_files/` holds DOCX inputs, JSONL cases and an existing result. These support manual checks and model evaluation, and the API serves the documents in `documents/`.
-- `backend/tests/test_api.py` checks the API with local doubles. No backend dependency manifest was found.
-- `frontend/package.json` and `frontend/package-lock.json` define npm dependencies and scripts. `frontend/tsconfig.json` and `frontend/eslint.config.mjs` configure TypeScript and ESLint. `frontend/README.md` covers starter development.
+- `backend/tests/test_api.py` checks the API with local doubles and keeps its temporary files in the Git-ignored `backend/tests/.tmp/`. No backend dependency manifest was found.
+- `frontend/package.json` and `frontend/package-lock.json` define npm dependencies and scripts. `frontend/tsconfig.json` and `frontend/eslint.config.mjs` configure TypeScript and ESLint. `frontend/components.json` lets the shadcn CLI fetch Supabase blocks. `frontend/README.md` covers starter development.
 - No CI workflows found. See [verified checks](../AGENTS.md#commands), [progress](../context/progress-tracker.md) and [worklog](worklog.md).

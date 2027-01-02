@@ -29,4 +29,5 @@ Preserve immutable chunk and answer models, relative source IDs and optional pag
 - `backend/app/` holds Python modules with provider setup in `main.py`.
 - `backend/test_files/` contains local documents, evaluation datasets and results.
 - `frontend/app/` holds routes, layout and global CSS.
+- `frontend/lib/supabase/` holds the Supabase clients.
 - `frontend/public/` holds static assets.

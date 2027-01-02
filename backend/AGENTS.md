@@ -5,7 +5,7 @@ Follow [root instructions](../AGENTS.md) and [pipeline contracts](../context/arc
 - `app/main.py` owns FastAPI, dotenv, provider wiring and console output. Keep new behavior callable independently of the legacy argument parser. Preserve JSON stdout, diagnostics on stderr and error exit codes.
 - `app/ingestion.py` owns extraction and word windows. Test invalid overlap, page boundaries, empty input and duplicate filenames across folders. Keep relative source paths and unique chunk IDs.
 - `app/rag.py` accepts injected embeddings and an optional chat model. Use deterministic doubles to check ranking, empty retrieval, unsupported questions, hostile passages and blank model replies. Inspect actual claims against evidence. Similarity alone cannot establish support.
-- `app/evaluation.py` owns JSONL validation, metrics and versioned reports. Check malformed rows, dataset order and collision handling in isolated temporary directories. Preserve `test_files/` inputs and prior results.
+- `app/evaluation.py` owns JSONL validation, metrics and versioned reports. Check malformed rows, dataset order and collision handling in isolated temporary directories under `tests/.tmp/`. Preserve `test_files/` inputs and prior results.
 
 ## Local Cove API
 
@@ -29,4 +29,4 @@ python -m backend.app.main ask DOCUMENT_PATH "QUESTION"
 python -m backend.app.main evaluate DOCUMENT_PATH DATASET_PATH --retrieval-only
 ```
 
-Replace uppercase inputs with local paths and question text. Omit `--retrieval-only` for full scoring. Both evaluation modes write a new report. API tests in `tests/test_api.py` use the standard `unittest` runner and local doubles. Run `python -B -m unittest backend.tests.test_api` from the workspace root after route changes.
+Replace uppercase inputs with local paths and question text. Omit `--retrieval-only` for full scoring. Both evaluation modes write a new report. API tests in `tests/test_api.py` use the standard `unittest` runner and local doubles. Run `python -B -m unittest backend.tests.test_api` from the workspace root after route changes. Tests must create temporary files in the Git-ignored `tests/.tmp/`, not the system temp folder (see [workspace boundary](../AGENTS.md#workspace-boundary)).

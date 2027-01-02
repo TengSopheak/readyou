@@ -61,7 +61,7 @@ See [architecture](context/architecture.md) for data flow and invariants.
 ### Prerequisites
 
 - Python 3.12
-- Node.js 24 (Next.js itself requires 20.9 or later)
+- Node.js 24 (the Supabase client requires 22 or later)
 - An [OpenAI API key](https://platform.openai.com/api-keys) with access to the two models above. Usage is billed to your account.
 
 The commands below use PowerShell on Windows, which is where the project has been tested.
@@ -112,6 +112,14 @@ Copy-Item .env.example .env
 ```
 
 Open `.env` and replace the placeholder value of `OPENAI_API_KEY`. Git ignores this file. Skip the copy if you already have a `.env`, because it overwrites the file.
+
+**Supabase (optional for now).** The frontend includes Supabase clients, but no page uses them yet, so the app runs without this step. To work on accounts or storage, copy the frontend template and fill in the project URL and publishable key from your Supabase project's **Connect** dialog. Skip the copy if you already have a `frontend\.env.local`.
+
+```powershell
+Copy-Item frontend\.env.example frontend\.env.local
+```
+
+Both values are sent to the browser. Never put a secret or `service_role` key in that file.
 
 ### 5. Add the documents
 
@@ -286,6 +294,7 @@ readyou/
 │   │   ├── page.tsx         The single page and its sections
 │   │   ├── ask.tsx          Question box and answers
 │   │   └── samples.ts       Document list and API client
+│   ├── lib/supabase/        Supabase clients (not used by a page yet)
 │   ├── public/              Static assets
 │   └── tests/               Client tests
 ├── context/                 Scope, architecture and conventions

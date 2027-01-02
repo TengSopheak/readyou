@@ -17,6 +17,8 @@ Make document-only answering reliable and understandable while progressing towar
 - Responsive [Cove frontend](ui-context.md) answering live questions through the local FastAPI service, with API tests.
 - Landing page sections around the question box, with placeholder log in and sign up links, step diagrams, a claim check, a lighthouse decline scene, a data crossing map, scene motion, characters and a full-width footer name.
 
+- Supabase packages, environment values and browser and server clients in the frontend. No page uses them yet.
+
 ## In Progress
 
 Uploads remain open.
@@ -34,7 +36,7 @@ Measure any prompt change with repeated trials. Adding one formatting sentence t
 
 - Which backend dependency manifest and repeatable test workflow should be adopted?
 - How should uploads, user isolation, retention and conversation history work?
-- How should accounts work, and where should log in and sign up lead?
+- How should accounts work with Supabase Auth, where should log in and sign up lead, and which pages should require a session?
 - Which evaluation thresholds and unsupported-question cases should gate changes?
 
 ## Architecture Decisions

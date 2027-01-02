@@ -22,6 +22,8 @@ from backend.app.rag import NO_ANSWER, RAGPipeline
 ESSAY = "dana_teng_reflection.docx"
 REPORT = "sopheak_teng_intern.docx"
 FRONTEND = "http://localhost:3000"
+# Git-ignored, so test files never leave the project for the system temp folder.
+TEMP_ROOT = Path(__file__).resolve().parent / ".tmp"
 
 
 def _fake_chunks(path: Path) -> list[Chunk]:
@@ -41,7 +43,8 @@ class AskApiTests(unittest.TestCase):
 
     def setUp(self) -> None:
         """Serve temporary documents through an isolated index cache and a fake model."""
-        folder = tempfile.TemporaryDirectory()
+        TEMP_ROOT.mkdir(exist_ok=True)
+        folder = tempfile.TemporaryDirectory(dir=TEMP_ROOT)
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name).resolve()
         for name in [ESSAY, REPORT]:

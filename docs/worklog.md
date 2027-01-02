@@ -51,3 +51,15 @@ ESLint, TypeScript, production build and 5 frontend tests passed. 124 headless C
 Built the three designs the user picked. The claim section asks the reader to find the one wrong claim (`evidence.tsx`), a lighthouse beam searches the notice before the decline reply (`lighthouse.tsx`) and a sea crossing maps what goes to OpenAI and back (`crossing.tsx`). They replace the highlighted sheet, decline chart, flow boxes and data list. `Boat` in `scene.tsx` is now shared. No dependency or backend changes.
 
 ESLint, TypeScript, production build and 5 frontend tests passed. 128 headless Chrome checks passed on the production build at 1440 and 360 px with motion on and reduced, using mocked API responses. Thirteen widths from 320 to 1920 px had no overflow. Live answers, Firefox, Safari and real phones were not tested.
+
+## 2027-01-01 - Supabase setup
+
+Added `@supabase/supabase-js` 2.121.0, `@supabase/ssr` 0.12.7, the Supabase client block in `frontend/lib/supabase/`, `components.json`, `frontend/.env.example` and two Supabase agent skills. The block's session helper differs from the original in two ways: it sets the cache headers from Supabase's current docs, and it no longer redirects signed-out visitors to `/auth/login`, which does not exist. Nothing calls the clients yet and there is no `proxy.ts`.
+
+ESLint, TypeScript, production build, 5 frontend tests and 8 API tests passed. The live project accepted the publishable key and rejected a wrong one. In a temporary copy with `proxy.ts` and a fake auth server, 10 checks passed: signed-out access, session refresh, cache headers, a forged session and browser sign-in read by the server. Real sign-up, email delivery, tables and row level security were not tested.
+
+## 2027-01-01 - Workspace boundary
+
+Added a rule to the root `AGENTS.md` that limits agents to the project folder. The API tests now create temporary files in the Git-ignored `backend/tests/.tmp/` instead of the system temp folder.
+
+8 API tests passed. A Python audit hook recorded all 8 temporary folders inside the project and no writes outside it, and the folder was empty afterwards. A test run that is killed can leave files there, which are safe to delete.
