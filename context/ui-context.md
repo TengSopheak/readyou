@@ -4,4 +4,19 @@ Follow the [frontend design workflow](../AGENTS.md#dependencies-and-design), sta
 
 The approved Cove design uses an ivory background, deep teal actions, a Georgia headline and system UI text. Local SVGs supply the ReadYou mark and coastal landscape. Keep the same light palette under both system color preferences. Compare the [desktop](../docs/design/Cove.png) and [mobile](../docs/design/Cove-mobile.png) references.
 
-At `/`, choose a document, ask a suggested or typed question and expand the retrieved passages to check the answer. **How it works** states that text goes to OpenAI and offers a question the document does not cover. While a request runs, controls are disabled and a status line shows. Failures show an alert and keep the typed question for retry. Switching documents clears the prior answer. Do not add private documents or secrets to frontend data.
+At `/`, choose a document, ask a suggested or typed question and expand the retrieved passages to check the answer. While a request runs, controls are disabled and a status line shows. Failures show an alert and keep the typed question for retry. Switching documents clears the prior answer. Do not add private documents or secrets to frontend data.
+
+Below the question box, the Shoreline landing page runs in this order: how it works, a claim-to-source example, declining to answer, where text goes, questions, a closing sign up and the footer. Sections use ivory space, Georgia headings and hairlines instead of cards. The closing scene uses `cove-dusk.svg`, which is `cove.svg` with each color multiplied by `--dusk`. Recreate it when the landscape changes.
+
+- The ferry notice is invented and labeled as an example. ReadYou does not map claims to sentences, so the copy presents that matching as the reader's job.
+- The decline section asks the selected document a question it does not cover, then returns to the question box for progress and errors.
+- **Log in** and **Sign up** are placeholder links without a destination, by user request. Set `accountLinks` in `frontend/app/site.tsx` when the pages exist.
+- Keep copy true to current behavior. Do not invent testimonials, customers, usage numbers or pricing. The decline chart shows the one recorded measurement, 28 of 30, from [progress](progress-tracker.md).
+
+Motion tells one story, a day on the cove, and the apricot highlight always marks a passage.
+
+- The sun sets with the scroll. The boat sails only while an answer is pending, then stays where it stopped. Nothing moves at rest.
+- When an answer arrives, a view transition slides the question box and landscape, and the old words clear before the new ones show.
+- Diagrams play once, on first view, through `Play`. Their finished state must make sense without motion.
+- Text and controls never wait for an animation. Reduced motion removes all of it. Browsers without scroll timelines or view transitions show the same content without that motion.
+- Use CSS and the easing tokens in `globals.css`. Do not add a motion library without approval.

@@ -14,7 +14,7 @@ ReadYou runs on one machine as a Next.js frontend and a FastAPI service over the
 
 ## System Boundaries
 
-- `frontend/app/` renders Cove. `samples.ts` lists the two documents and suggested questions, calls the API and validates its responses. Reloading resets the selection and question.
+- `frontend/app/` renders Cove and its landing page. `page.tsx` composes static sections on the server. `ask.tsx` owns the question state, `evidence.tsx` the example and `play.tsx` starts diagrams on first view. `samples.ts` lists the two documents and suggested questions, calls the API and validates its responses. Reloading resets the selection and question.
 - `backend/app/main.py` serves the API, composes providers and runs commands.
 - `backend/app/ingestion.py` produces chunks. `backend/app/rag.py` indexes, retrieves and answers.
 - `backend/app/evaluation.py` consumes the pipeline and writes reports.
@@ -33,7 +33,7 @@ Local documents and JSONL cases are inputs. The index lives only in a pipeline i
 
 ## Auth and Access Model
 
-Local filesystem access determines which inputs the CLI can read. The API reads only its two allow-listed documents and has no authentication, so keep it on loopback. Provider credentials stay in the backend. No user identity, ownership checks or tenant isolation exist. Do not expose local path selection as a public upload mechanism.
+Local filesystem access determines which inputs the CLI can read. The API reads only its two allow-listed documents and has no authentication, so keep it on loopback. Provider credentials stay in the backend. No user identity, ownership checks or tenant isolation exist. The page's log in and sign up controls are placeholders without a destination. Do not expose local path selection as a public upload mechanism.
 
 ## Invariants
 

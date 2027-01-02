@@ -1,178 +1,157 @@
-"use client";
-
-import { useRef, useState } from "react";
+import { Ask, AskUnsupported } from "./ask";
+import { DataFlow, DeclineChart, StepDiagram } from "./diagrams";
+import { Evidence } from "./evidence";
 import { Icon } from "./icons";
-import { askDocument, samples, splitBold, type Result } from "./samples";
+import { Scene } from "./scene";
+import { SignUp, SiteFooter, SiteHeader } from "./site";
 
-function Mark() {
-    return <span className="size-[35px] shrink-0 bg-[url(/readyou.svg)] bg-cover" aria-hidden="true" />;
-}
+const steps = [
+    {
+        title: "Choose a document",
+        text: "Each question uses only the document you pick.",
+    },
+    {
+        title: "Ask in your own words",
+        text: "ReadYou searches the text for up to five passages that fit your question.",
+    },
+    {
+        title: "Check the passages",
+        text: "The answer comes with the passages it was written from. Open them and read for yourself.",
+    },
+];
+
+const dataUse = [
+    {
+        title: "Sent to OpenAI",
+        text: "The document’s text, to make it searchable. Then your question and the passages found for it, to write the answer. OpenAI’s own data policies apply.",
+    },
+    {
+        title: "Held in memory",
+        text: "The searchable copy of the document. It is gone when the ReadYou service stops.",
+    },
+    {
+        title: "Not saved by ReadYou",
+        text: "Your questions and answers. Reload this page and they are gone.",
+    },
+];
+
+const questions = [
+    {
+        question: "Can I use my own document?",
+        answer: "Not on this page yet. You can try the two sample documents. Uploading is planned but not built.",
+    },
+    {
+        question: "Which files can ReadYou read?",
+        answer: "PDF and Word files. Both samples here are Word documents.",
+    },
+    {
+        question: "Does it work with scanned pages?",
+        answer: "No. ReadYou reads text that is already in the file. It can’t recognize words inside an image, so a scan without a text layer has nothing to search.",
+    },
+    {
+        question: "Can an answer be wrong?",
+        answer: "Yes. The model can misread a passage, or answer when it should decline. Check the retrieved passages before you rely on an answer.",
+    },
+    {
+        question: "Does it remember my last question?",
+        answer: "No. Each question is answered on its own, so include any detail it needs.",
+    },
+    {
+        question: "Do I need an account?",
+        answer: "No. Both sample documents work without one.",
+    },
+];
 
 export default function Home() {
-    const [sample, setSample] = useState(samples[0]);
-    const [result, setResult] = useState<Result | null>(null);
-    const [pending, setPending] = useState(false);
-    const [error, setError] = useState("");
-    const [showHelp, setShowHelp] = useState(false);
-    const dialog = useRef<HTMLDialogElement>(null);
-    const input = useRef<HTMLInputElement>(null);
-    const heading = useRef<HTMLHeadingElement>(null);
-
-    function openDialog(help: boolean) {
-        setShowHelp(help);
-        dialog.current?.showModal();
-    }
-
-    async function ask(question: string) {
-        const text = question.trim();
-        if (!text || pending) return;
-        dialog.current?.close();
-        setError("");
-        setPending(true);
-        if (input.current) input.current.value = text;
-        try {
-            const answer = await askDocument(sample.file, text);
-            setResult(answer);
-            if (input.current) input.current.value = "";
-            requestAnimationFrame(() => {
-                heading.current?.focus({ preventScroll: true });
-                window.scrollTo(0, 0);
-            });
-        } catch (cause) {
-            setError(cause instanceof Error ? cause.message : "Unable to answer. Please try again.");
-        } finally {
-            setPending(false);
-        }
-    }
-
-    function reset() {
-        setError("");
-        setResult(null);
-        if (input.current) input.current.value = "";
-        input.current?.focus();
-        window.scrollTo(0, 0);
-    }
-
-    const suggestions = sample.questions.filter(item => item !== result?.question).slice(0, 2);
-
     return (
-        <div className="cove relative isolate min-h-svh overflow-hidden">
-            <header className="flex items-center justify-between gap-2">
-                <div className="brand inline-flex items-center gap-[9px] font-bold tracking-[-0.055em]">
-                    <Mark />ReadYou
-                </div>
-                <button className="quiet" disabled={pending} onClick={() => openDialog(true)} aria-haspopup="dialog">
-                    <Icon name="help" />How it works
-                </button>
-            </header>
-            <main className="mx-auto text-center">
-                {result ? (
-                    <article className="result text-left">
-                        <div className="flex items-center justify-between">
-                            <button className="quiet" disabled={pending} onClick={reset}>
-                                <Icon name="back" />New question
-                            </button>
-                            <Mark />
-                        </div>
-                        <h1 ref={heading} tabIndex={-1} className="wrap-anywhere outline-none">
-                            {result.question}
-                        </h1>
-                        <p className="answer">
-                            {splitBold(result.answer).map((part, index) =>
-                                index % 2 ? <strong key={index}>{part}</strong> : part)}
-                        </p>
-                        {result.passages.length > 0 && (
-                            <details key={result.question} className="mt-5 wrap-anywhere">
-                                <summary className="cursor-pointer font-medium text-[var(--accent)]">
-                                    {sample.title} · Retrieved passages ({result.passages.length})
-                                </summary>
-                                {result.passages.map((passage, index) => (
-                                    <blockquote key={index}>{passage}</blockquote>
-                                ))}
-                            </details>
-                        )}
-                    </article>
-                ) : (
-                    <>
-                        <h1>Ask your <em>documents.</em></h1>
-                        <p className="lead text-balance">Ask a question and check the passages behind the answer.</p>
-                    </>
-                )}
-                <form className="ask bg-white" onSubmit={event => {
-                    event.preventDefault();
-                    ask(input.current?.value ?? "");
-                }}>
-                    <input
-                        ref={input}
-                        readOnly={pending}
-                        className="w-full outline-none"
-                        aria-label="Ask about this document"
-                        placeholder="Ask about this document…"
-                        autoComplete="off"
-                        maxLength={240}
-                        required
-                        pattern=".*\S.*"
-                        title="Enter a question"
-                    />
-                    <div className="flex items-center justify-between gap-4">
-                        <button type="button" className="switch min-w-0" disabled={pending} onClick={() => openDialog(false)}
-                            aria-label={`Change document, ${sample.file}`} aria-haspopup="dialog">
-                            <Icon name="file" />
-                            <span className="truncate max-[366px]:hidden">{sample.file}</span>
-                            <span className="truncate min-[366px]:hidden">{sample.title}</span>
-                            <Icon name="down" />
-                        </button>
-                        <button disabled={pending} className="send size-[46px] shrink-0 justify-center rounded-full disabled:opacity-60" aria-label="Ask question">
-                            <Icon name="up" />
-                        </button>
+        <>
+            <SiteHeader />
+            <main>
+                <Ask>
+                    <section id="how-it-works" className="section">
+                        <h2>How it works</h2>
+                        <ol className="mt-12 grid gap-x-10 gap-y-9 min-[760px]:grid-cols-3">
+                            {steps.map((step, index) => (
+                                <li key={step.title}>
+                                    <StepDiagram step={index} />
+                                    <h3><span className="step" aria-hidden="true">{index + 1}</span>{step.title}</h3>
+                                    <p className="mt-2 max-w-[36ch] text-[var(--sub)]">{step.text}</p>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+
+                    <div className="bg-[#eff5f1]">
+                        <section className="section">
+                            <h2>Check each claim against the source</h2>
+                            <p className="intro mb-12">
+                                ReadYou gives you the passages. Matching a claim to its sentence is your part.
+                                Select a claim to see where it came from.
+                            </p>
+                            <Evidence />
+                        </section>
                     </div>
-                </form>
-                <p role="status" className="mt-3 text-sm text-[var(--sub)] empty:hidden">
-                    {pending && `Looking for an answer in ${sample.title}…`}
-                </p>
-                {error && <p role="alert" className="mt-3 text-rose-900">{error}</p>}
-                <div className="questions" role="group" aria-label="Suggested questions">
-                    {suggestions.map(question => (
-                        <button key={question} disabled={pending} onClick={() => ask(question)}>
-                            <Icon name="diagonal" />{question}
-                        </button>
-                    ))}
-                </div>
+
+                    <section className="section">
+                        <div className="grid items-center gap-x-16 gap-y-12 min-[860px]:grid-cols-2">
+                            <div>
+                                <h2>Not in the document? It should say so</h2>
+                                <p className="intro mb-7">
+                                    ReadYou is told to decline when the passages don’t support an answer.
+                                    It can still miss, so check these replies too. Try a question the sample doesn’t cover.
+                                </p>
+                                <AskUnsupported />
+                            </div>
+                            <figure>
+                                <p className="font-semibold">How much is a monthly ferry pass?</p>
+                                <blockquote className="reply">
+                                    I don’t have enough information in the provided sources to answer.
+                                </blockquote>
+                                <figcaption>The ferry notice never mentions passes.</figcaption>
+                            </figure>
+                        </div>
+                        <div className="mt-14 border-t border-[var(--edge)] pt-10">
+                            <DeclineChart />
+                        </div>
+                    </section>
+
+                    <section id="privacy" className="section">
+                        <h2>Where your text goes</h2>
+                        <DataFlow />
+                        <dl className="mt-10">
+                            {dataUse.map(item => (
+                                <div key={item.title} className="grid gap-x-16 gap-y-1 border-t border-[var(--edge)] py-6 last:border-b min-[760px]:grid-cols-[1fr_2fr]">
+                                    <dt className="font-semibold">{item.title}</dt>
+                                    <dd className="max-w-[62ch] text-[var(--sub)]">{item.text}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </section>
+
+                    <section id="questions" className="section grid gap-x-16 gap-y-9 min-[860px]:grid-cols-[1fr_2fr]">
+                        <h2>Questions</h2>
+                        <div>
+                            {questions.map(item => (
+                                <details key={item.question} className="faq">
+                                    <summary>{item.question}<Icon name="down" /></summary>
+                                    <p className="max-w-[62ch] pt-1 pb-6 text-[var(--sub)]">{item.answer}</p>
+                                </details>
+                            ))}
+                        </div>
+                    </section>
+
+                    <section className="dusk">
+                        <h2>Read with the source beside you</h2>
+                        <p className="mt-4 mb-8 text-lg">Try a sample document now. No account needed.</p>
+                        <div className="flex flex-wrap justify-center gap-3">
+                            <SignUp />
+                            <a className="action quiet" href="#ask">Ask a question</a>
+                        </div>
+                        <Scene />
+                    </section>
+                </Ask>
             </main>
-            <dialog ref={dialog} aria-labelledby="dialog-title">
-                <div className="mb-[14px] flex items-center justify-between">
-                    <h2 id="dialog-title">{showHelp ? "How it works" : "Sample documents"}</h2>
-                    <button className="quiet" aria-label="Close" onClick={() => dialog.current?.close()}>
-                        <Icon name="close" />
-                    </button>
-                </div>
-                {showHelp ? (
-                    <>
-                        <p>Choose a document and ask a question. ReadYou sends document text and your question to OpenAI to find passages and generate an answer.</p>
-                        <p>Check the retrieved passages before relying on the answer. Try a question the document may not cover.</p>
-                        <button className="file" onClick={() => ask(sample.unsupported)}>
-                            {sample.unsupported}<Icon name="diagonal" />
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        {samples.map(item => (
-                            <button className="file" key={item.file} aria-pressed={sample === item}
-                                onClick={() => {
-                                    dialog.current?.close();
-                                    if (item !== sample) {
-                                        setSample(item);
-                                        reset();
-                                    }
-                                }}>
-                                <Icon name="file" />{item.title}
-                                {sample === item && <Icon name="check" />}
-                            </button>
-                        ))}
-                        <p className="hint">Each question uses only the selected document.</p>
-                    </>
-                )}
-            </dialog>
-        </div>
+            <SiteFooter />
+        </>
     );
 }

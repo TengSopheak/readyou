@@ -27,3 +27,15 @@ Verified with 8 API tests, 5 frontend tests, ESLint, TypeScript, production buil
 ## 2027-01-01 - Project README
 
 Added the root README. Followed its setup on a clean copy without `.env`, documents or installed packages, which showed that `numpy` is required but was missing from the package list. Install (via `uv`), 8 API tests, 5 frontend tests, lint, build, documented error statuses, and the API, `ask` and retrieval-only `evaluate` examples passed. The `py -3.12`, macOS and Linux routes were not run.
+
+## 2027-01-01 - Landing page
+
+Expanded `/` into the Shoreline landing page: how it works, claim example, declining to answer, data use, questions, closing sign up and footer. Split the page into `page.tsx`, `ask.tsx`, `evidence.tsx` and `site.tsx`. The How it works dialog became page sections. Log in and sign up are empty links by user request. No dependency or backend changes.
+
+ESLint, TypeScript, production build and 5 frontend tests passed. Headless Chrome checked five widths from 320 to 1440 px for overflow, and links, claims, keyboard FAQ, outage, retry, abstention and document switching at 1440 and 360 px with mocked API responses. Live answers, Firefox, Safari and real phones were not tested. Account pages do not exist.
+
+## 2027-01-01 - Landing page motion and visuals
+
+Added step diagrams, a data flow diagram, a chart of the recorded 28 of 30 decline result and a moving landscape. Moved the sun, gulls and boat out of `cove.svg` into `scene.tsx` and added the pre-tinted `cove-dusk.svg`, which replaced a live CSS tint that took about 100 ms in one scroll frame. Answers arrive with a view transition. CSS and browser APIs only, no new dependency or backend change.
+
+ESLint, TypeScript, production build and 5 frontend tests passed. 124 headless Chrome checks passed at 1440 and 360 px with motion on and reduced, using mocked API responses. Layout was also reviewed at 820 px. Median scroll frame was 6 ms, with single frames up to 57 ms where a landscape first paints. Live answers, Firefox, Safari and real phones were not tested.

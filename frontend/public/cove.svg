@@ -1,20 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 580" preserveAspectRatio="none" aria-hidden="true">
-    <style>@media (max-aspect-ratio: 21/10) { circle { transform-box:fill-box; transform-origin:center; transform:scaleY(.68) } }</style>
     <defs>
         <path id="fir" d="M-2 1l1-14-20 3 9-9-6 1 9-11-10 3 9-12-6 2 9-14-6 2 8-12-5 1 7-17-4 2 7-26 6 24-3-1 8 19-5-1 8 13-6-2 9 15-8-3 10 13-7-1 9 13-5-2 7 8-21-4L2 1Z"/>
         <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
-        <path id="gull" d="M0 0Q10 -1 15 8Q20 -2 33 -5Q20 2 15 12Q10 3 0 0"/>
         <clipPath id="land">
     <path d="M0 135L385 395H1100L1600 172V580H0Z"/></clipPath>
     </defs>
-    <circle cx="1210" cy="294" r="64" fill="#ffac72"/>
-    <g fill="#315461">
-        <use href="#gull" transform="translate(1230 174) rotate(-9)"/>
-        <use href="#gull" transform="translate(1281 145) scale(.67) rotate(12)"/>
-        <use href="#gull" transform="translate(1300 192) scale(.49) rotate(18)"/>
-        <use href="#gull" transform="translate(300 223) scale(.65) rotate(-12)"/>
-        <use href="#gull" transform="translate(260 205) scale(.9) rotate(14)"/>
-    </g>
     <path fill="#d4e7df" d="M0 165L138 241 233 253 370 324 484 319 590 351 740 378 782 370 910 335 958 338 1020 319 1090 341 1236 292 1365 268 1600 167V410H0Z"/>
     <path fill="#adcfca" d="M0 162L158 267 264 280 372 333 446 339 579 377H862L990 357 1044 361 1180 332 1250 303 1305 302 1480 205 1600 206V392H0Z"/>
     <path fill="#77aba9" d="M0 222L186 276 310 315 365 353 499 386H992L1160 360 1290 326 1375 278 1430 274 1600 210V395H0Z"/>
@@ -968,13 +958,6 @@
     <use href="#fir" fill="#24696a" transform="translate(1338.351 414.01) scale(0.476)"/>
     <use href="#fir" fill="#24696a" transform="translate(1335.567 415.34) scale(0.537)"/>
     <use href="#fir" fill="#24696a" transform="translate(1332.784 416.67) scale(0.358)"/>
-    </g>
-    <g transform="translate(1020 429)">
-        <path d="M-32 1H29L19 8H-21Z" fill="#173e4a"/>
-        <path d="M-4-77V0" stroke="#3e5758" stroke-width="2"/>
-        <path d="M-1-75Q23-46 26-5H-1Z" fill="#fffdf2"/>
-        <path d="M-8-60V-6H-29Z" fill="#e7774c"/>
-        <path d="M-16 12H20M-22 17H13M-6 22H22" stroke="#397478" stroke-width="2"/>
     </g>
     <path fill="#144451" d="M0 303L226 447 365 469 493 508 420 526 186 536 0 564ZM1600 315L1377 469 1168 515 1281 533 1600 544Z"/>
     <use href="#fir" fill="#144451" transform="translate(0 325) scale(2.021)"/>

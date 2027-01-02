@@ -283,7 +283,8 @@ readyou/
 │   └── test_files/          Local documents and datasets (not in Git)
 ├── frontend/
 │   ├── app/
-│   │   ├── page.tsx         The single page
+│   │   ├── page.tsx         The single page and its sections
+│   │   ├── ask.tsx          Question box and answers
 │   │   └── samples.ts       Document list and API client
 │   ├── public/              Static assets
 │   └── tests/               Client tests
